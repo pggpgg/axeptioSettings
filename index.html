@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>axeptioSettings reference</title>
+<meta name="description" content="Every parameter the Axeptio SDK accepts in window.axeptioSettings: types, accepted values, defaults, effects and code examples.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5d141'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' text-anchor='middle' fill='%23262625'%3E%7B%7D%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Figtree';font-weight:500;font-display:swap;src:url(fonts/figtree-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:400;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format('woff2')}
+
+:root{
+  color-scheme:light;
+  --font-body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-heading:'Figtree','Source Sans 3',system-ui,sans-serif;
+  --font-mono:ui-monospace,'SF Mono','Cascadia Code',Menlo,Consolas,monospace;
+  --page:#f8f8f7;--surface-1:#fff;--surface-2:#f3f3f1;--surface-3:#ebebe8;
+  --border:#e5e4e1;--border-strong:#cfcec9;
+  --text-primary:#262625;--text-secondary:#55544f;--text-muted:#6f6e6a;
+  --accent:#f5d141;--accent-hover:#ecc42a;--accent-ink:#262625;
+  --focus:#119b9b;--link:#1c5cab;
+  --shadow:0 1px 2px rgba(38,38,37,.06),0 8px 24px rgba(38,38,37,.08);
+  --critical:#d03b3b;--warning:#b77900;--good:#0a7d0a;
+  --code-bg:#f3f3f1;--code-text:#262625;--code-comment:#6f6e6a;--code-string:#0a7d4c;
+  --code-keyword:#8e3cba;--code-number:#a35100;--code-key:#0f6e7a;--code-fn:#1c5cab;
+  --hl:color-mix(in srgb,var(--accent) 35%,transparent);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark;
+  --page:#121211;--surface-1:#1a1a19;--surface-2:#222220;--surface-3:#2c2c2a;
+  --border:#2f2f2c;--border-strong:#45453f;
+  --text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#a3a29b;
+  --link:#86b6ef;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --critical:#f07070;--warning:#f0b43c;--good:#4cc24c;
+  --code-bg:#141413;--code-text:#f0efec;--code-comment:#a3a29b;--code-string:#5fd09a;
+  --code-keyword:#c99bf0;--code-number:#f0a35a;--code-key:#6fd3df;--code-fn:#86b6ef;
+  --hl:color-mix(in srgb,var(--accent) 30%,transparent);
+}}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --page:#121211;--surface-1:#1a1a19;--surface-2:#222220;--surface-3:#2c2c2a;
+  --border:#2f2f2c;--border-strong:#45453f;
+  --text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#a3a29b;
+  --link:#86b6ef;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --critical:#f07070;--warning:#f0b43c;--good:#4cc24c;
+  --code-bg:#141413;--code-text:#f0efec;--code-comment:#a3a29b;--code-string:#5fd09a;
+  --code-keyword:#c99bf0;--code-number:#f0a35a;--code-key:#6fd3df;--code-fn:#86b6ef;
+  --hl:color-mix(in srgb,var(--accent) 30%,transparent);
+}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:232px}
+body{margin:0;background:var(--page);color:var(--text-primary);font:16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+code,kbd{font-family:var(--font-mono);font-size:.88em}
+p code,li code,td code,.summary code,dd code{background:var(--surface-2);border:1px solid var(--border);border-radius:5px;padding:.05em .35em;white-space:nowrap}
+h1,h2,h3,h4{font-family:var(--font-heading);line-height:1.2;margin:0}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--page) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.top-inner{max-width:1320px;margin:0 auto;padding:14px 24px 12px;display:grid;gap:10px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 15px var(--font-mono);flex:none}
+.brand h1{font-size:20px;font-weight:700}
+.brand h1 code{font-size:.95em;background:none;border:0;padding:0}
+.brand .sub{color:var(--text-muted);font-size:14px}
+.brand .spacer{flex:1}
+.iconbtn{border:1px solid var(--border-strong);background:var(--surface-1);color:var(--text-secondary);border-radius:8px;height:32px;padding:0 10px;font:600 13px var(--font-body);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.iconbtn:hover{border-color:var(--text-muted);color:var(--text-primary)}
+.searchrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{flex:1;min-width:260px;position:relative}
+.search input{width:100%;height:42px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-1);color:var(--text-primary);padding:0 80px 0 40px;font:16px var(--font-body)}
+.search input:focus{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 20%,transparent)}
+.search svg{position:absolute;left:13px;top:12px;color:var(--text-muted)}
+.search kbd{position:absolute;right:12px;top:10px;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--text-muted);background:var(--surface-2);font-size:12px}
+.count{color:var(--text-muted);font-size:14px;white-space:nowrap}
+.filters{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.fgroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fgroup>span{font:600 12px var(--font-heading);text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);margin-right:2px}
+.chip{--c:var(--text-muted);border:1px solid var(--border-strong);background:var(--surface-1);color:var(--text-secondary);border-radius:999px;padding:3px 10px 3px 8px;font:600 13px var(--font-body);cursor:pointer;display:inline-flex;align-items:center;gap:6px;line-height:1.3}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.chip:hover{border-color:var(--c)}
+.chip[aria-pressed=true]{background:color-mix(in srgb,var(--c) 16%,var(--surface-1));border-color:var(--c);color:var(--text-primary)}
+.chip .n{color:var(--text-muted);font-weight:400}
+.mode{display:inline-flex;border:1px solid var(--border-strong);border-radius:8px;overflow:hidden}
+.mode button{border:0;background:var(--surface-1);color:var(--text-secondary);font:600 12px var(--font-body);padding:3px 9px;cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--text-primary);color:var(--page)}
+.clear{background:none;border:0;color:var(--link);font:600 13px var(--font-body);cursor:pointer;padding:3px 4px}
+
+/* Layout */
+.wrap{max-width:1320px;margin:0 auto;padding:24px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px}
+nav.toc{position:sticky;top:232px;align-self:start;max-height:calc(100vh - 250px);overflow:auto;font-size:14px;padding-right:6px}
+nav.toc h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin:14px 0 6px}
+nav.toc a{display:flex;align-items:center;gap:7px;word-break:break-all;color:var(--text-secondary);text-decoration:none;padding:3px 8px;border-radius:6px;font-family:var(--font-mono);font-size:12.5px}
+nav.toc a:hover{background:var(--surface-2);color:var(--text-primary)}
+nav.toc a.cur{background:var(--hl);color:var(--text-primary)}
+nav.toc a .dot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--border-strong)}
+nav.toc a.doc .dot{background:var(--good)}
+nav.toc a.sdk .dot{background:var(--warning)}
+nav.toc a.internal .dot{background:var(--critical)}
+nav.toc a.plain{font-family:var(--font-body);font-size:14px}
+main{min-width:0}
+
+/* Intro */
+.intro{display:grid;gap:16px;margin-bottom:28px}
+.lead{font-size:18px;color:var(--text-secondary);max-width:860px;margin:0}
+.panel{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+.panel h2{font-size:18px;margin-bottom:10px}
+.panel p{margin:.4em 0 .8em}
+.panel ol,.panel ul{margin:.4em 0;padding-left:1.3em}
+.panel li{margin:.25em 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+details.panel>summary{cursor:pointer;font:700 18px var(--font-heading);list-style:none;display:flex;align-items:center;gap:8px}
+details.panel>summary::before{content:'';width:8px;height:8px;border-right:2px solid var(--text-muted);border-bottom:2px solid var(--text-muted);transform:rotate(-45deg);transition:transform .15s}
+details.panel[open]>summary::before{transform:rotate(45deg)}
+details.panel[open]>summary{margin-bottom:12px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px 18px}
+.legend div{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;color:var(--text-secondary)}
+.legend .tag{flex:none;margin-top:2px}
+
+/* Cards */
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;margin-bottom:18px;box-shadow:var(--shadow);overflow:hidden}
+.card:target{border-color:var(--accent-hover);box-shadow:0 0 0 3px var(--hl),var(--shadow)}
+.card-head{padding:18px 22px 0;display:grid;gap:8px}
+.title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.title h3{font:600 20px var(--font-mono);letter-spacing:-.01em;word-break:break-all}
+.title h3 a{color:inherit;text-decoration:none}
+.title h3 a:hover{text-decoration:underline}
+.title .anchor{opacity:0;color:var(--text-muted);text-decoration:none;font-size:16px}
+.card:hover .anchor{opacity:1}
+.badge{font:600 11.5px var(--font-body);text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:6px;border:1px solid}
+.badge.doc{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent);background:color-mix(in srgb,var(--good) 8%,transparent)}
+.badge.sdk{color:var(--warning);border-color:color-mix(in srgb,var(--warning) 45%,transparent);background:color-mix(in srgb,var(--warning) 8%,transparent)}
+.badge.internal{color:var(--critical);border-color:color-mix(in srgb,var(--critical) 45%,transparent);background:color-mix(in srgb,var(--critical) 8%,transparent)}
+.badge.sdkflav{color:var(--text-secondary);border-color:var(--border-strong);background:var(--surface-2)}
+.summary{font-size:17px;color:var(--text-primary);margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{--c:var(--text-muted);display:inline-flex;align-items:center;gap:5px;font:600 12px var(--font-body);color:var(--text-secondary);background:color-mix(in srgb,var(--c) 12%,var(--surface-1));border:1px solid color-mix(in srgb,var(--c) 40%,transparent);padding:1px 8px 1px 6px;border-radius:999px;cursor:pointer;line-height:1.5}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.tag:hover{color:var(--text-primary)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin:16px 22px 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.facts div{padding:8px 12px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);margin:-1px -1px 0 0}
+.facts dt{font:600 11.5px var(--font-heading);text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted)}
+.facts dd{margin:2px 0 0;font-size:14.5px;word-break:break-word}
+.facts dd code{white-space:normal}
+.card-body{padding:16px 22px 20px;display:grid;gap:16px}
+.card-body .prose p{margin:.35em 0 .7em}
+.card-body .prose ul,.card-body .prose ol{margin:.3em 0 .7em;padding-left:1.3em}
+.card-body .prose li{margin:.2em 0}
+.card-body h4{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:8px}
+table.values{width:100%;border-collapse:collapse;font-size:14.5px}
+table.values th,table.values td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+table.values th{font:600 12px var(--font-heading);text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);background:var(--surface-2)}
+table.values td:first-child{width:36%}
+table.values td:first-child code{font-size:13px;white-space:pre-wrap;word-break:break-word}
+.callout{border-left:4px solid var(--c,var(--text-muted));background:color-mix(in srgb,var(--c,var(--text-muted)) 8%,var(--surface-1));padding:10px 14px;border-radius:0 8px 8px 0;font-size:15px}
+.callout strong:first-child{display:block;font-family:var(--font-heading);margin-bottom:2px}
+.callout.warn{--c:var(--warning)}
+.callout.danger{--c:var(--critical)}
+.callout.info{--c:var(--link)}
+.callout p{margin:.2em 0}
+
+/* Code */
+.code{position:relative;background:var(--code-bg);border:1px solid var(--border);border-radius:10px}
+.code .lang{position:absolute;top:7px;left:12px;font:600 11px var(--font-heading);text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted)}
+.code pre{margin:0;padding:28px 14px 14px;overflow:auto;font:13.5px/1.6 var(--font-mono);color:var(--code-text)}
+.copy{position:absolute;top:6px;right:6px;border:1px solid var(--border-strong);background:var(--surface-1);color:var(--text-secondary);border-radius:6px;font:600 12px var(--font-body);padding:2px 8px;cursor:pointer}
+.copy:hover{color:var(--text-primary)}
+.t-c{color:var(--code-comment);font-style:italic}.t-s{color:var(--code-string)}.t-k{color:var(--code-keyword)}.t-n{color:var(--code-number)}.t-p{color:var(--code-key)}.t-f{color:var(--code-fn)}
+
+/* Illustrations */
+.ill{border:1px dashed var(--border-strong);border-radius:12px;padding:14px;background:repeating-linear-gradient(45deg,transparent 0 10px,color-mix(in srgb,var(--surface-2) 55%,transparent) 10px 11px)}
+.ill-cap{font-size:13.5px;color:var(--text-muted);margin-top:8px}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0}
+.flow .st{background:var(--surface-1);border:1px solid var(--border-strong);border-radius:9px;padding:8px 11px;font-size:13.5px;min-width:110px;max-width:220px;position:relative}
+.flow .st b{display:block;font:600 13px var(--font-heading)}
+.flow .st small{color:var(--text-muted);display:block;line-height:1.35;margin-top:2px}
+.flow .st.on{border-color:var(--accent-hover);background:color-mix(in srgb,var(--accent) 22%,var(--surface-1));box-shadow:0 0 0 2px var(--hl)}
+.flow .st.off{opacity:.55;border-style:dashed}
+.flow .arr{display:flex;align-items:center;padding:0 6px;color:var(--text-muted);font-size:18px}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.vs>div{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:14px}
+.vs h5{margin:0 0 6px;font:600 12.5px var(--font-heading);color:var(--text-secondary);display:flex;gap:6px;align-items:center}
+.vs h5 code{font-size:12px}
+.vs .res{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-weight:600}
+.vs .good{color:var(--good)}.vs .bad{color:var(--critical)}.vs .meh{color:var(--warning)}
+.mono{font-family:var(--font-mono);font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-all}
+.ckt{width:100%;border-collapse:collapse;font:12.5px/1.45 var(--font-mono)}
+.ckt th{font:600 11px var(--font-heading);text-transform:uppercase;letter-spacing:.04em;color:var(--text-muted);text-align:left;padding:4px 8px;border-bottom:1px solid var(--border)}
+.ckt td{padding:4px 8px;border-bottom:1px solid var(--border);vertical-align:top;word-break:break-all}
+.ckt tr.hi td{background:var(--hl)}
+.banner-mock{display:flex;gap:8px;align-items:center;background:var(--surface-1);border:1px solid var(--border-strong);border-radius:10px;padding:8px 10px;font-size:13px}
+.banner-mock .ck{width:22px;height:22px;border-radius:50%;background:var(--accent);flex:none}
+.pill{display:inline-block;font:600 11.5px var(--font-mono);padding:1px 7px;border-radius:5px;background:var(--surface-3);margin:1px 2px}
+.pill.y{background:color-mix(in srgb,var(--good) 16%,var(--surface-1));color:var(--good)}
+.pill.n{background:color-mix(in srgb,var(--critical) 14%,var(--surface-1));color:var(--critical)}
+
+.empty{text-align:center;padding:60px 20px;color:var(--text-muted)}
+.empty b{display:block;font:600 18px var(--font-heading);color:var(--text-primary);margin-bottom:6px}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+footer{max-width:1320px;margin:0 auto;padding:10px 24px 50px;color:var(--text-muted);font-size:14px}
+footer .panel{box-shadow:none}
+.hidden{display:none!important}
+
+@media (max-width:960px){
+  table.values td:first-child{width:44%}
+  .wrap{grid-template-columns:1fr}
+  nav.toc{display:none}
+  html{scroll-padding-top:20px}
+  .top{position:static}
+}
+@media print{.top,nav.toc,.copy{display:none}.wrap{display:block}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">{}</div>
+      <h1><code>axeptioSettings</code> reference</h1>
+      <span class="sub" id="buildline"></span>
+      <span class="spacer"></span>
+      <button class="iconbtn" id="expand" type="button">Collapse all</button>
+      <button class="iconbtn" id="theme" type="button" aria-label="Toggle color theme">◐ Theme</button>
+    </div>
+    <div class="searchrow">
+      <label class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search settings, values, effects… (e.g. language, 190, dataLayer, iframe)" autocomplete="off" spellcheck="false" aria-label="Search settings">
+        <kbd>/</kbd>
+      </label>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <div class="filters" id="filters"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc" aria-label="Settings"></nav>
+  <main>
+    <section class="intro" id="intro">
+      <p class="lead"><code>window.axeptioSettings</code> is the object the Axeptio SDK reads when <code>sdk.js</code> boots. This page lists every key the SDK actually accepts, what each value does, and which ones you should never touch. Every entry was checked against the live SDK code, not just the help center.</p>
+
+      <details class="panel" open id="how">
+        <summary>How the SDK reads <code>axeptioSettings</code></summary>
+        <div class="grid2">
+          <div>
+            <ol>
+              <li><strong>Defaults first.</strong> The SDK starts from its own defaults (listed on each card below).</li>
+              <li><strong>Your object is copied on top</strong> with <code>Object.assign</code>. Keys whose value is <code>undefined</code> are skipped, and so is <code>token</code> (handled separately, see <a href="#token"><code>token</code></a>).</li>
+              <li><strong>Script tag attributes win last.</strong> If the page has <code>&lt;script data-id="…" src="…axept.io…"&gt;</code>, its <code>data-id</code>, <code>data-cookies-version</code>, <code>data-cookies-domain</code> and <code>data-mount-classname</code> attributes override the matching settings. <code>data-token</code> is the exception: a <code>token</code> in <code>axeptioSettings</code> beats it.</li>
+              <li><strong>The object must exist before <code>sdk.js</code> runs.</strong> Settings added after boot are not picked up (use the runtime API instead, for example <code>axeptioSDK.setCookiesVersion()</code>).</li>
+            </ol>
+          </div>
+          <div>
+            <div class="callout warn"><strong>Unknown keys fail silently</strong><p>Any key is accepted, so a typo such as <code>cookieVersion</code> or <code>useDocumentLanguage</code> raises no error and does nothing. Search this page for the exact spelling.</p></div>
+            <div class="callout warn" style="margin-top:10px"><strong>Booleans are not coerced</strong><p>The SDK tests most flags with plain truthiness, so the string <code>"false"</code> counts as <strong>true</strong>. Write real booleans in hand-written code. The GTM template converts lowercase <code>true</code>/<code>false</code> and plain numbers typed in its Additional Settings table, but not <code>"True"</code>.</p></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="panel" id="minimal">
+        <summary>Standard install snippet</summary>
+        <p>Every example on this page assumes this loader. Put it as high as possible in <code>&lt;head&gt;</code>, before Google tags.</p>
+        <div data-code="html">&lt;script&gt;
+window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  // other settings from this page go here
+};
+
+(function (d, s) {
+  var t = d.getElementsByTagName(s)[0], e = d.createElement(s);
+  e.async = true; e.src = "//static.axept.io/sdk.js";
+  t.parentNode.insertBefore(e, t);
+})(document, "script");
+&lt;/script&gt;</div>
+        <p style="margin-top:12px">The Publishers (TCF) product loads <code>//static.axept.io/tcf/sdk.js</code> instead (with <code>e.type = "module"</code>) and reads only a subset of these keys. Cards show <span class="badge sdkflav">TCF</span> when the TCF SDK reads the key too.</p>
+      </details>
+
+      <details class="panel" id="legend-panel">
+        <summary>Tags and badges</summary>
+        <div class="legend" id="legend"></div>
+        <div class="legend" style="margin-top:14px">
+          <div><span class="badge doc">Documented</span>In the Axeptio help center.</div>
+          <div><span class="badge sdk">SDK only</span>Read by <code>sdk.js</code> but not in the help center. Works today, may change without notice.</div>
+          <div><span class="badge internal">Internal</span>Written or overwritten by the SDK itself, or reserved for Axeptio tooling. Don't set it.</div>
+        </div>
+      </details>
+
+      <details class="panel" id="overrides">
+        <summary>Overrides that live outside <code>axeptioSettings</code></summary>
+        <table class="values">
+          <thead><tr><th>Where</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td><code>?axeptio_token=abc123</code></td><td>URL query parameter. Becomes the visitor's token and wins over <code>token</code> and <code>data-token</code>. Used by the cross-domain consent scripts.</td></tr>
+            <tr><td><code>#axeptio_v=1.16.4</code></td><td>URL hash. Loads that SDK release for this page view, same as <a href="#sdkVersion"><code>sdkVersion</code></a> but without touching the code. Handy to test a regression.</td></tr>
+            <tr><td><code>#axeptio_next</code></td><td>URL hash. Loads the upcoming build (<code>sdk-next.js</code>) instead of the stable one.</td></tr>
+            <tr><td><code>data-*</code> on the script tag</td><td><code>data-id</code>, <code>data-cookies-version</code>, <code>data-cookies-domain</code>, <code>data-mount-classname</code> win over <code>axeptioSettings</code>. <code>data-token</code> is used only when <code>axeptioSettings.token</code> is absent.</td></tr>
+            <tr><td><code>axeptioSDK.setCookiesVersion("name")</code></td><td>Runtime switch of configuration, for single-page apps that change language without a reload.</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <div id="list"></div>
+    <div class="empty hidden" id="empty"><b>No setting matches</b>Try fewer words, or clear the tag filters.</div>
+  </main>
+</div>
+
+<footer>
+  <div class="panel">
+    <strong>Sources.</strong> Live <code>static.axept.io/sdk.js</code> (Brands, release <span class="bv"></span>, settings class and every read site inspected), TCF SDK settings destructuring (<code>tcf/sdk.js</code> 1.5.0), the help center article <a href="https://support.axeptio.eu/en/articles/274040-advanced-options-and-mode-axeptiosettings">Advanced options and mode: axeptioSettings</a>, <a href="https://support.axeptio.eu/en/articles/330536-dynamic-loading-of-configurations-via-custom-code">Dynamic loading of configurations</a>, <a href="https://support.axeptio.eu/en/articles/704809-configure-google-consent-mode-v2-hard-coded-integration">Google Consent Mode v2 hard-coded integration</a>, <a href="https://support.axeptio.eu/en/articles/274104-share-consent-across-different-domains">Share consent across different domains</a> and the <a href="https://github.com/axeptio/axeptio-gtm-public-template">Axeptio GTM template</a>. Where the help center and the code disagree, this page follows the code and says so.
+  </div>
+</footer>
+
+<script>
+/* ==========================================================================
+   DATA
+   Each setting: key, status (doc | sdk | internal), tcf (true | 'only'),
+   type, def (default, HTML), gtm (how to set it in the GTM template),
+   tags, summary, values [[value, meaning]], body (HTML), example (code),
+   illus (HTML), illusCap, warn / danger / info (HTML callouts), see [keys].
+   ========================================================================== */
+const SDK_RELEASE = '1.16.5';
+const CHECKED = '2026-12-07';
+
+const TAGS = {
+  'useful':        { c:'#1baf7a', d:'Worth knowing for most installs.' },
+  'be careful':    { c:'#e34948', d:'Can break consent collection, re-prompt every visitor or bypass other logic.' },
+  'geolocation':   { c:'#2a78d6', d:'Takes part in, or reflects, location-based display.' },
+  'language':      { c:'#6250d6', d:'Changes which language the SDK looks at.' },
+  'override':      { c:'#eb6834', d:'Forces a choice the SDK or the back office would otherwise make.' },
+  'ignore':        { c:'#8a8984', d:'The SDK ignores or overwrites what you set. Setting it has no effect today.' },
+  'internal':      { c:'#9c2c9f', d:'Written by the SDK at runtime or reserved for Axeptio tooling.' },
+  'consent mode':  { c:'#eda100', d:'Google Consent Mode v2 signals.' },
+  'gtm':           { c:'#00a0b0', d:'dataLayer events and Google Tag Manager.' },
+  'cookies':       { c:'#9a5a2a', d:'Name, lifetime or attributes of the consent cookies.' },
+  'cross-domain':  { c:'#3b5ba5', d:'Sharing one consent across subdomains or domains.' },
+  'network':       { c:'#0077a8', d:'Endpoints, proxies, server-side and SDK builds.' },
+  'security':      { c:'#a01f45', d:'Content Security Policy and similar hardening.' },
+  'debug':         { c:'#7f7d00', d:'Useful to inspect or troubleshoot, not to configure.' },
+};
+
+const SETTINGS = [
+/* ---------------------------------------------------------------- core */
+{
+  key:'clientId', status:'doc', tcf:true, type:'string (24 hex chars)', def:'none, <strong>required</strong>',
+  gtm:'Project ID field', tags:['useful'],
+  summary:'The ID of your Axeptio project. Without it the SDK loads nothing.',
+  body:`<p>The SDK fetches <code>https://client.axept.io/projectconfigurations/brands/&lt;clientId&gt;.json</code> (the published project) and picks a configuration from it. Find the ID in the back office, in the project's settings menu or in the integration snippet.</p>
+  <p>A <code>data-id</code> attribute on the SDK script tag wins over this value. An unknown ID returns an empty project and no banner shows.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "5fbfa806a0787d3985c6ee5f",
+};`,
+  illus:`<div class="flow">
+    <div class="st on"><b>clientId</b><small>5fbfa806…</small></div><div class="arr">→</div>
+    <div class="st"><b>GET project file</b><small>client.axept.io/…/brands/&lt;id&gt;.json</small></div><div class="arr">→</div>
+    <div class="st"><b>Pick a configuration</b><small>geolocation, cookiesVersion, pages…</small></div><div class="arr">→</div>
+    <div class="st"><b>Banner</b><small>rendered from that configuration</small></div></div>`,
+  see:['cookiesVersion','projectId'],
+},
+{
+  key:'cookiesVersion', status:'doc', tcf:true, type:'string | object', def:'none',
+  gtm:'Cookies Version field', tags:['useful','override','geolocation','language','be careful'],
+  summary:'Forces one cookie configuration (by its name), or picks one dynamically from the language.',
+  values:[
+    ['"config-name"','The exact <em>name</em> of a configuration in the project (case-sensitive). That configuration is served.'],
+    ['{ type: "browser_locale", cases }','Reads <code>navigator.language</code> (or <code>&lt;html lang&gt;</code> when <a href="#useDocumentLang"><code>useDocumentLang</code></a> is true) and maps it through <code>cases</code>.'],
+    ['{ type: "custom_function", config: { function }, cases }','Calls your function and maps its return value through <code>cases</code>.'],
+    ['cases.default','Value used when nothing else in <code>cases</code> matches.'],
+  ],
+  body:`<p><strong>Where it sits in the selection.</strong> The SDK only looks at <code>cookiesVersion</code> after location-based display has had its say. If geolocation is on and finds a match, or a geolocation fallback configuration is set, <code>cookiesVersion</code> is never read. When it does apply, it wins over page rules (<code>pages</code>) and over the default "first configuration".</p>
+  <p><strong>Case lookup for the object form.</strong> With a value <code>v</code>: <code>fr</code> looks up <code>cases.fr</code>; <code>CA</code> looks up <code>cases.CA</code>; <code>fr-CA</code> tries <code>cases["fr-CA"]</code>, then <code>cases.fr</code>, then <code>cases.CA</code>; anything else falls back to <code>cases.default</code>. A case value can itself be a nested object, resolved the same way.</p>
+  <p>After the configuration is chosen, the SDK writes its name back into <code>window.axeptioSettings.cookiesVersion</code> (only when you had set one), so reading it later tells you what was served.</p>`,
+  danger:`<strong>A leftover cookiesVersion is a top cause of "wrong banner" tickets</strong><p>On a project without geolocation, a pinned name silently bypasses page rules for every visitor, forever. If it names a configuration that was renamed or deleted, the SDK falls through to page rules and then to the first configuration. Remove it unless you really need to force one configuration.</p>`,
+  example:`// Pin one configuration
+window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  cookiesVersion: "site-fr",
+};
+
+// Or pick one from the page language
+window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  cookiesVersion: {
+    type: "custom_function",
+    config: { function: function () { return document.documentElement.lang; } },
+    cases: { fr: "site-fr", en: "site-en", "default": "site-en" },
+  },
+};`,
+  illus:`<div class="flow">
+    <div class="st"><b>1. Visibility gate</b><small>"Show the banner only in…" countries</small></div><div class="arr">→</div>
+    <div class="st"><b>2. Location-based display</b><small>subdivision → country → multi-country → regulation, tie-break on language</small></div><div class="arr">→</div>
+    <div class="st"><b>3. Geo fallback config</b><small>if set in the back office</small></div><div class="arr">→</div>
+    <div class="st on"><b>4. cookiesVersion</b><small>only reached when 2 and 3 found nothing</small></div><div class="arr">→</div>
+    <div class="st"><b>5. Page rules</b><small>configuration <code>pages</code></small></div><div class="arr">→</div>
+    <div class="st"><b>6. First configuration</b><small>project order</small></div></div>`,
+  illusCap:'How sdk.js picks the configuration (getCookiesConfig). The first step that returns a configuration wins. A/B tests are applied on top of the result.',
+  see:['useDocumentLang','clientId','configurationId'],
+},
+{
+  key:'useDocumentLang', status:'doc', tcf:false, type:'boolean', def:'<code>false</code> (unset)',
+  gtm:'Additional Axeptio Settings row: <code>useDocumentLang</code> = <code>true</code>', tags:['useful','language','geolocation'],
+  summary:'Use the page language (<code>&lt;html lang&gt;</code>) instead of the browser language when the SDK needs a language.',
+  values:[
+    ['false (default)','Language = <code>navigator.language</code>, the visitor\'s browser setting.'],
+    ['true','Language = <code>document.documentElement.lang</code>, the <code>lang</code> attribute of your <code>&lt;html&gt;</code> tag.'],
+  ],
+  body:`<p>The language is used in two places:</p>
+  <ul><li><strong>Location-based display tie-break.</strong> When several configurations match the visitor's region (for example Québec FR and Québec EN), the SDK keeps the one whose language matches. With the default, an English browser on your French page gets the English banner.</li>
+  <li><strong><code>cookiesVersion</code> with <code>type: "browser_locale"</code>.</strong> Despite its name, that mode reads <code>&lt;html lang&gt;</code> when this flag is on.</li></ul>
+  <p>Without geolocation and without a <code>browser_locale</code> <code>cookiesVersion</code>, the flag changes nothing. The language actually used is exposed as <a href="#userLanguage"><code>userLanguage</code></a>.</p>`,
+  warn:`<strong>Your html lang must be right</strong><p>A site whose <code>&lt;html lang&gt;</code> is missing or stuck on <code>en</code> on every page will serve the wrong banner to everyone once this is on. Check both language versions of the site first.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  useDocumentLang: true,
+};`,
+  illus:`<div class="vs">
+    <div><h5>Visitor</h5><div class="mono">Location: CA-QC
+Browser: en-US
+Page:    &lt;html lang="fr-CA"&gt;</div></div>
+    <div><h5><code>useDocumentLang</code> unset</h5><div>Tie-break on <code>en-US</code></div><div class="banner-mock" style="margin-top:6px"><span class="ck"></span>We use cookies…</div><div class="res bad">QC EN served on a French page</div></div>
+    <div><h5><code>useDocumentLang: true</code></h5><div>Tie-break on <code>fr-CA</code></div><div class="banner-mock" style="margin-top:6px"><span class="ck"></span>Nous utilisons des cookies…</div><div class="res good">QC FR served</div></div></div>`,
+  see:['cookiesVersion','userLanguage'],
+},
+/* ---------------------------------------------------------------- cookies */
+{
+  key:'userCookiesDomain', status:'doc', tcf:true, type:'string (domain)', def:'current host (host-only cookie)',
+  gtm:'User cookies domain field', tags:['useful','cookies','cross-domain'],
+  summary:'Domain the consent cookies are written on. Set it to the parent domain to share one consent across subdomains.',
+  values:[
+    ['unset','Cookies are host-only: <code>shop.example.com</code> and <code>www.example.com</code> each ask for consent.'],
+    ['"example.com"','Cookies are written for <code>example.com</code> and every subdomain.'],
+  ],
+  body:`<p>Write the registrable domain without protocol, path, port or <code>www</code>. The same domain is used when the SDK deletes expired cookies. A <code>data-cookies-domain</code> attribute on the script tag wins over this value.</p>
+  <p>This only covers subdomains of one domain. For separate domains (<code>example.com</code> and <code>example.ca</code>), see the cross-domain script in the help center, or <a href="#userCrossCookiesDomain"><code>userCrossCookiesDomain</code></a>.</p>`,
+  danger:`<strong>A domain the page isn't on breaks consent saving</strong><p>The browser refuses a cookie for a domain that isn't the current host or one of its parents. Then no choice is ever saved and the banner comes back on every page. Typical case: the same snippet deployed on a staging domain.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  userCookiesDomain: "example.com",
+};`,
+  illus:`<div class="vs">
+    <div><h5>unset</h5><table class="ckt"><tr><th>Site</th><th>Sees consent?</th></tr><tr><td>www.example.com</td><td><span class="pill y">yes</span> (set here)</td></tr><tr><td>shop.example.com</td><td><span class="pill n">no</span> banner again</td></tr></table></div>
+    <div><h5><code>"example.com"</code></h5><table class="ckt"><tr><th>Site</th><th>Sees consent?</th></tr><tr><td>www.example.com</td><td><span class="pill y">yes</span></td></tr><tr><td>shop.example.com</td><td><span class="pill y">yes</span></td></tr></table></div></div>`,
+  see:['userCrossCookiesDomain','userCookiesSecure'],
+},
+{
+  key:'userCookiesDuration', status:'doc', tcf:false, type:'number (days) | "page" | "session"', def:'<code>190</code> days',
+  gtm:'User cookies duration field (the template pre-fills 180)', tags:['useful','cookies','be careful'],
+  summary:'How long a visitor\'s choice is remembered before the banner asks again.',
+  values:[
+    ['190 (default)','Choice kept 190 days.'],
+    ['any number','Kept that many days. Strings like <code>"365"</code> work (the SDK runs <code>parseInt</code>). <code>0</code>, negative or invalid values fall back to 190.'],
+    ['"session"','Cookies have no expiry date, so they last until the browser session ends.'],
+    ['"page"','Choice scoped to the page view. The SDK writes the cookies with no expiry and also drops the domain, SameSite and Secure attributes in this mode.'],
+  ],
+  body:`<p>The help center says 365 and the GTM template pre-fills 180, but the SDK's own default is <strong>190</strong> days. Each saved choice also records its duration (<code>$$duration</code>) and date (<code>$$date</code>) inside <code>axeptio_cookies</code>, and expiry is computed from those stored values.</p>
+  <p>Check the guidance that applies to the site before raising it: some regulators expect consent to be renewed periodically.</p>`,
+  warn:`<strong>Lowering it doesn't shorten existing choices</strong><p>Because each cookie carries its own <code>$$duration</code>, visitors who already consented keep the old lifetime. Only new choices get the new value.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  userCookiesDuration: 180, // days
+};`,
+  illus:`<table class="ckt"><tr><th>Value</th><th>axeptio_cookies</th><th>Banner comes back</th></tr>
+    <tr><td>unset</td><td>$$scope: "persistent", $$duration: 190</td><td>after 190 days</td></tr>
+    <tr class="hi"><td>180</td><td>$$scope: "persistent", $$duration: 180</td><td>after 180 days</td></tr>
+    <tr><td>"session"</td><td>$$scope: "session", no expiry</td><td>next browser session</td></tr>
+    <tr><td>"page"</td><td>$$scope: "page", no expiry, no domain</td><td>see warning above</td></tr></table>`,
+  see:['userCookiesDomain'],
+},
+{
+  key:'userCookiesSecure', status:'doc', tcf:true, type:'boolean', def:'<code>true</code>',
+  gtm:'User cookies secure checkbox', tags:['cookies'],
+  summary:'Adds the <code>Secure</code> attribute so the consent cookies only travel over HTTPS.',
+  values:[['true (default)','Cookies are Secure.'],['false','No Secure attribute. Only for local or plain-HTTP development sites.']],
+  body:`<p>Leave it on in production. On a plain <code>http://</code> site, browsers refuse to store Secure cookies, so a dev site without HTTPS needs <code>false</code> to keep choices.</p>`,
+  example:`// Local http:// development only
+window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  userCookiesSecure: false,
+};`,
+  see:['userCookiesSameSite'],
+},
+{
+  key:'userCookiesSameSite', status:'doc', tcf:true, type:'"Lax" | "Strict" | "None"', def:'unset (browser default, Lax in current browsers)',
+  gtm:'Additional Axeptio Settings row', tags:['cookies','be careful'],
+  summary:'Sets the <code>SameSite</code> attribute of the consent cookies.',
+  values:[
+    ['unset (default)','No attribute written; the browser applies its default (Lax).'],
+    ['"Lax"','Sent on top-level navigations from other sites.'],
+    ['"Strict"','Never sent on requests coming from another site.'],
+    ['"None"','Sent in every context, including iframes on other sites. Requires Secure.'],
+  ],
+  body:`<p>The match is case-insensitive (<code>"lax"</code> works). Any other value is ignored and no attribute is written. The consent cookies are read by JavaScript on your own pages, so the default is right for almost every site.</p>`,
+  warn:`<strong>"None" needs Secure</strong><p>Browsers drop <code>SameSite=None</code> cookies that aren't Secure. Never pair it with <code>userCookiesSecure: false</code>.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  userCookiesSameSite: "Lax",
+};`,
+  see:['userCookiesSecure'],
+},
+{
+  key:'jsonCookieName', status:'doc', tcf:false, type:'string', def:'<code>"axeptio_cookies"</code>',
+  gtm:'Additional Axeptio Settings row', tags:['cookies','be careful'],
+  summary:'Name of the main consent cookie, the JSON record of every choice plus metadata.',
+  body:`<p>The cookie holds one boolean per vendor plus metadata keys (<code>$$token</code>, <code>$$date</code>, <code>$$completed</code>, <code>$$googleConsentMode</code>…). The documented use case is a cache layer that only lets through prefixed cookies, for example Varnish with a <code>STYXKEY_</code> prefix.</p>`,
+  danger:`<strong>Renaming re-prompts everyone and breaks readers</strong><p>Existing visitors have their choice under the old name, so they see the banner again. Anything that reads the cookie by name (the Axeptio GTM variable template, server-side code, the GTM tag's early consent replay) stops working unless updated too.</p>`,
+  example:`// Varnish: only STYXKEY_-prefixed cookies pass the cache
+window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  jsonCookieName: "STYXKEY_axeptio_cookies",
+  authorizedVendorsCookieName: "STYXKEY_axeptio_authorized_vendors",
+};`,
+  illus:`<table class="ckt"><tr><th>Cookie</th><th>Value (decoded)</th></tr>
+    <tr class="hi"><td>axeptio_cookies</td><td>{"$$token":"q9Xr…","$$date":"2026-12-07T…","$$completed":true,"google_analytics":true,"hotjar":false,…}</td></tr>
+    <tr><td>axeptio_authorized_vendors</td><td>,google_analytics,</td></tr>
+    <tr><td>axeptio_all_vendors</td><td>,google_analytics,hotjar,</td></tr></table>`,
+  see:['authorizedVendorsCookieName','allVendorsCookieName','metadataPrefix','compressUserCookie'],
+},
+{
+  key:'authorizedVendorsCookieName', status:'doc', tcf:false, type:'string', def:'<code>"axeptio_authorized_vendors"</code>',
+  gtm:'Additional Axeptio Settings row', tags:['cookies','be careful'],
+  summary:'Name of the cookie listing the vendors the visitor accepted.',
+  body:`<p>The value is a comma-separated list wrapped in commas, like <code>,google_analytics,facebook_pixel,</code>, so server code can test <code>value.includes(",hotjar,")</code> safely. Same renaming caveats as <a href="#jsonCookieName"><code>jsonCookieName</code></a>.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  authorizedVendorsCookieName: "STYXKEY_axeptio_authorized_vendors",
+};`,
+  see:['jsonCookieName','allVendorsCookieName'],
+},
+{
+  key:'allVendorsCookieName', status:'doc', tcf:false, type:'string', def:'<code>"axeptio_all_vendors"</code>',
+  gtm:'Additional Axeptio Settings row', tags:['cookies'],
+  summary:'Name of the cookie listing every vendor the visitor was asked about, accepted or not.',
+  body:`<p>Same format as the authorized list (<code>,a,b,c,</code>). Comparing both cookies tells server code which vendors were refused. The help center reuses the authorized-vendors description for this key; the code confirms it lists all vendors.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  allVendorsCookieName: "STYXKEY_axeptio_all_vendors",
+};`,
+  see:['authorizedVendorsCookieName'],
+},
+{
+  key:'gppCookieName', status:'sdk', tcf:false, type:'string', def:'<code>"axeptio_gpp_string"</code>',
+  gtm:'Additional Axeptio Settings row', tags:['cookies'],
+  summary:'Name of the cookie holding the IAB GPP string, written only for US-style (CCPA/GPP) configurations.',
+  values:[['"axeptio_gpp_string" (default)','GPP string stored under that name when the served configuration uses a GPP regulation.'],['"" (empty string)','No GPP cookie is written at all.']],
+  body:`<p>The SDK handles GPP by itself (<code>__gpp</code> API, the cookie, dataLayer events) for configurations whose regulation is CCPA or GPP. No setting is needed to turn it on.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  gppCookieName: "STYXKEY_axeptio_gpp_string",
+};`,
+  see:['jsonCookieName'],
+},
+{
+  key:'compressUserCookie', status:'sdk', tcf:false, type:'boolean | "forced"', def:'<code>false</code>',
+  gtm:'Additional Axeptio Settings row (lowercase <code>true</code> / <code>false</code> are converted)', tags:['cookies','be careful'],
+  summary:'Compresses the <code>axeptio_cookies</code> value to stay under browser cookie size limits.',
+  values:[
+    ['false (default)','Plain JSON.'],
+    ['true','Compressed only when the JSON is longer than 3072 characters (projects with many vendors).'],
+    ['"forced"','Always compressed. Case and surrounding spaces don\'t matter.'],
+  ],
+  body:`<p>Useful on projects with a very long vendor list, where the cookie can exceed the ~4 KB browser limit and silently fail to save.</p>`,
+  warn:`<strong>Other readers must understand the compressed form</strong><p>Your own server code, custom GTM variables or scripts that <code>JSON.parse</code> the cookie will break on compressed values. Prefer the SDK API (<code>getUserCookieChoices()</code>) or the <code>authorized_vendors</code> cookie in those places.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  compressUserCookie: true, // only kicks in above 3072 chars
+};`,
+  illus:`<div class="vs"><div><h5><code>false</code></h5><div class="mono">axeptio_cookies = {"$$token":"q9Xr…","vendor_1":true,"vendor_2":false, … 180 vendors …}</div><div class="res bad">4.9 KB: over the limit, not saved</div></div>
+    <div><h5><code>true</code></h5><div class="mono">axeptio_cookies = &lt;compressed payload&gt;</div><div class="res good">Fits</div></div></div>`,
+  illusCap:'Sizes are illustrative.',
+  see:['jsonCookieName'],
+},
+{
+  key:'metadataPrefix', status:'sdk', tcf:true, type:'string', def:'<code>"$$"</code>',
+  gtm:'Consent cookie metadata prefix field (a row is ignored when the field is set)', tags:['cookies','be careful'],
+  summary:'Prefix of the bookkeeping keys stored inside <code>axeptio_cookies</code> (<code>$$token</code>, <code>$$date</code>, <code>$$googleConsentMode</code>…).',
+  body:`<p>Changing it rewrites those keys with the new prefix. Anything that reads them under <code>$$</code> (the GTM tag's consent replay, custom code) has to use the same prefix, and existing cookies written with the old prefix are no longer recognized.</p>`,
+  danger:`<strong>Don't change it unless an integration requires it</strong><p>Visitors are asked again, and the GTM template must be told the same prefix or it reads the wrong keys. In GTM, use the dedicated field, not an Additional Settings row.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  metadataPrefix: "ax_", // only if something on your side requires it
+};`,
+  see:['jsonCookieName'],
+},
+/* ---------------------------------------------------------------- GTM / dataLayer */
+{
+  key:'triggerGTMEvents', status:'doc', tcf:true, type:'boolean | "update_only"', def:'<code>true</code>',
+  gtm:'Trigger GTM Events field (with an "Update Only" option)', tags:['useful','gtm'],
+  summary:'Controls which Axeptio events are pushed to the dataLayer.',
+  values:[
+    ['true (default)','<code>axeptio_update</code> on every choice, plus one <code>axeptio_activate_&lt;vendor&gt;</code> event per accepted vendor.'],
+    ['"update_only"','Only <code>axeptio_update</code> (and <code>axeptio_update_categories</code> when <code>signalCategories</code> is on). No per-vendor events.'],
+    ['false','Nothing is pushed to the dataLayer.'],
+  ],
+  body:`<p><code>axeptio_update</code> carries <code>axeptio_authorized_vendors</code> (array of vendor names) and, when Consent Mode is on, <code>consent_mode</code>. Per-vendor events carry a variable named <code>axeptio_&lt;vendor&gt;</code> set to <code>true</code>. Events go to the array named by <a href="#dataLayerName"><code>dataLayerName</code></a>.</p>
+  <p>Use <code>"update_only"</code> on containers with hundreds of vendors where the per-vendor events flood GTM Preview, when your triggers only use <code>axeptio_update</code>. The TCF SDK never sends per-vendor events.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  triggerGTMEvents: "update_only",
+};`,
+  illus:`<div class="vs">
+    <div><h5><code>true</code></h5><div class="mono">{ event: "axeptio_update",
+  axeptio_authorized_vendors: ["google_analytics"] }
+{ event: "axeptio_activate_google_analytics",
+  axeptio_google_analytics: true }</div></div>
+    <div><h5><code>"update_only"</code></h5><div class="mono">{ event: "axeptio_update",
+  axeptio_authorized_vendors: ["google_analytics"] }</div></div>
+    <div><h5><code>false</code></h5><div class="mono t-c">// nothing pushed</div></div></div>`,
+  illusCap:'What lands in dataLayer after a visitor accepts Google Analytics only.',
+  see:['dataLayerName','signalEssential','signalCategories'],
+},
+{
+  key:'dataLayerName', status:'doc', tcf:true, type:'string', def:'<code>"dataLayer"</code>',
+  gtm:'dataLayer Name field', tags:['gtm','be careful'],
+  summary:'Name of the global array Axeptio pushes its events into, for containers that renamed GTM\'s dataLayer.',
+  body:`<p>Set it only when your GTM snippet uses a custom name (the <code>l</code> parameter of the GTM loader). If the array doesn't exist yet when Axeptio pushes, the SDK creates it.</p>`,
+  warn:`<strong>Must match GTM exactly</strong><p>A mismatch means GTM never sees <code>axeptio_update</code>, and every tag waiting for consent stays blocked. Inline <code>gtag()</code> code must push to the same array.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  dataLayerName: "myDataLayer",
+};`,
+  see:['triggerGTMEvents'],
+},
+{
+  key:'signalEssential', status:'sdk', tcf:false, type:'boolean', def:'<code>false</code>',
+  gtm:'Additional Axeptio Settings row', tags:['gtm'],
+  summary:'Adds the vendors that don\'t need consent (essential steps) to <code>axeptio_authorized_vendors</code> in dataLayer events.',
+  values:[['false (default)','Only vendors the visitor accepted are listed.'],['true','Accepted vendors plus every vendor from essential (non-optional) steps, and per-vendor events fire for those too.']],
+  body:`<p>Handy when GTM triggers rely on the vendor list to fire essential tags too, so you don't need a separate "always fire" trigger. With this on, the SDK waits for the configuration before replaying the initial dataLayer events, since it needs the step list to know which vendors are essential.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  signalEssential: true,
+};`,
+  illus:`<div class="vs"><div><h5><code>false</code></h5><div class="mono">axeptio_authorized_vendors: ["google_analytics"]</div></div>
+    <div><h5><code>true</code></h5><div class="mono">axeptio_authorized_vendors: ["google_analytics", "stripe", "cloudflare"]</div></div></div>`,
+  illusCap:'stripe and cloudflare sit in an essential step of the banner.',
+  see:['triggerGTMEvents','signalCategories'],
+},
+{
+  key:'signalCategories', status:'sdk', tcf:false, type:'boolean', def:'<code>false</code>',
+  gtm:'Additional Axeptio Settings row', tags:['gtm'],
+  summary:'Pushes an extra <code>axeptio_update_categories</code> event listing the consent categories the visitor accepted.',
+  values:[['false (default)','No category event.'],['true','Each choice also pushes <code>{ event: "axeptio_update_categories", axeptio_authorized_categories: [...] }</code>.']],
+  body:`<p>Categories come from the steps of the served configuration. Lets you build GTM triggers per category (analytics, marketing…) instead of per vendor. Requires <a href="#triggerGTMEvents"><code>triggerGTMEvents</code></a> not to be <code>false</code>. Recent addition to the SDK: check it is present in your build if you pin <a href="#sdkVersion"><code>sdkVersion</code></a>.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  signalCategories: true,
+};`,
+  illus:`<div class="mono">{ event: "axeptio_update", axeptio_authorized_vendors: ["google_analytics"] }
+{ event: "axeptio_update_categories", axeptio_authorized_categories: [ … accepted categories … ] }</div>`,
+  see:['triggerGTMEvents','signalEssential'],
+},
+/* ---------------------------------------------------------------- consent mode */
+{
+  key:'googleConsentMode', status:'doc', tcf:true, type:'object', def:'none',
+  gtm:'Google Consent Mode v2 section (Default Settings table, Wait for update, Redact Ads Data, Pass through URL parameters)', tags:['useful','consent mode','geolocation','be careful'],
+  summary:'Google Consent Mode v2 defaults that Axeptio sends with <code>gtag(\'consent\', \'default\', …)</code> as soon as sdk.js runs.',
+  values:[
+    ['default: { … }','One default command. Missing types are filled with <code>"denied"</code> for <code>analytics_storage</code>, <code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>.'],
+    ['default: [ { … }, { … } ]','One default command per entry. Add <code>region: ["US", "CA-ON"]</code> to an entry to scope it; an entry without <code>region</code> is the global fallback.'],
+    ['wait_for_update: 500','Milliseconds Google tags wait for an update. Used when an entry doesn\'t set its own. Default 500.'],
+    ['ads_data_redaction: true | false','Sends <code>gtag(\'set\', \'ads_data_redaction\', …)</code>.'],
+    ['url_passthrough: true','Sends <code>gtag(\'set\', \'url_passthrough\', true)</code>. <code>false</code> is ignored.'],
+    ['display: true','Push the defaults at boot even with no <code>default</code> given (all four types denied).'],
+  ],
+  body:`<p><strong>When the defaults are sent.</strong> With <code>display: true</code> or a non-empty <code>default</code>, the SDK pushes them the moment sdk.js executes. Otherwise it waits for the project file and only pushes them if the served configuration has the Consent Mode step and no update exists yet.</p>
+  <p><strong>When they are skipped.</strong> If a <code>consent default</code> command is already in the dataLayer (inline gtag code, or the GTM template), Axeptio sends none of its own. Types Google already has a default for are dropped from Axeptio's command. Updates are still sent after the visitor chooses, but only if the configuration's Consent Mode step is enabled in the back office.</p>
+  <p>The SDK also warns in the console when <code>gtag('config')</code> ran before any consent default.</p>`,
+  warn:`<strong>Don't declare defaults twice</strong><p>If the site also has an inline <code>gtag('consent','default',…)</code> block, Axeptio silently skips its own, and edits to this object seem to do nothing. Keep one source. In GTM, use the template's Consent Mode section instead.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  googleConsentMode: {
+    default: [
+      { // everyone else: denied until consent
+        analytics_storage: "denied", ad_storage: "denied",
+        ad_user_data: "denied", ad_personalization: "denied",
+        wait_for_update: 500,
+      },
+      { // opt-out regions: granted by default
+        analytics_storage: "granted", ad_storage: "granted",
+        ad_user_data: "granted", ad_personalization: "granted",
+        region: ["US", "CA-ON", "CA-BC"],
+      },
+    ],
+    ads_data_redaction: true,
+    url_passthrough: true,
+  },
+};`,
+  illus:`<div class="mono"><span class="t-c">// What Axeptio pushes when sdk.js runs, before any Google tag reads consent</span>
+gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", wait_for_update: 500 });
+gtag("consent", "default", { analytics_storage: "granted", …, region: ["US", "CA-ON", "CA-BC"] });
+gtag("set", "ads_data_redaction", true);
+gtag("set", "url_passthrough", true);
+<span class="t-c">// After the visitor's choice (needs the Consent Mode step in the configuration)</span>
+gtag("consent", "update", { analytics_storage: "granted", … });</div>`,
+  see:['consentDefaultAlreadySent','consentUpdateAlreadySent','dataLayerName'],
+},
+{
+  key:'consentDefaultAlreadySent', status:'internal', tcf:false, type:'boolean', def:'<code>false</code>',
+  gtm:'Set automatically by the GTM template; a row is ignored', tags:['consent mode','internal','be careful'],
+  summary:'Tells the SDK that someone else already sent the Consent Mode default, so it must not send its own.',
+  body:`<p>The GTM template sets it when its Default Settings table covered every visitor. In hand-written code you don't need it: the SDK already skips its defaults when it sees a <code>consent default</code> command in the dataLayer.</p>`,
+  danger:`<strong>Setting it wrongly leaves visitors with no default</strong><p>Google reads a missing default as <em>granted</em>. If your own default only covers some regions, everyone else is tracked before consent.</p>`,
+  example:`// Normally never written by hand
+window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  consentDefaultAlreadySent: true,
+};`,
+  see:['googleConsentMode','consentUpdateAlreadySent'],
+},
+{
+  key:'consentUpdateAlreadySent', status:'internal', tcf:false, type:'boolean', def:'<code>false</code>',
+  gtm:'Set automatically by the GTM template; a row is ignored', tags:['consent mode','internal','be careful'],
+  summary:'Tells the SDK that a returning visitor\'s stored consent was already replayed to Google, so it skips its own update at boot.',
+  body:`<p>The GTM template sets it after it replays the stored <code>$$googleConsentMode</code> block early (before sdk.js loads). Claiming it without actually sending the update means the visitor's stored choice never reaches Google on that page.</p>`,
+  example:`// Normally never written by hand
+window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  consentUpdateAlreadySent: true,
+};`,
+  see:['consentDefaultAlreadySent','googleConsentMode'],
+},
+/* ---------------------------------------------------------------- identity */
+{
+  key:'token', status:'doc', tcf:false, type:'string', def:'generated (26 random chars)',
+  gtm:'Additional Axeptio Settings row (or a GTM variable)', tags:['useful','override'],
+  summary:'Your own identifier for the visitor (for example a logged-in user ID), stored with the consent instead of a random token.',
+  values:[
+    ['"user-123"','Used as is.'],
+    ['"innerHTML:#user-id"','Text content of the element matching the selector.'],
+    ['"attr:#account[data-uid]"','Value of the attribute in brackets, on the element matching the whole selector.'],
+    ['"value:#user-id-input"','Value of a form field.'],
+    ['"getVar:app.user.id"','A global variable, read by dot path from <code>window</code>.'],
+  ],
+  body:`<p>The token is saved in <code>$$token</code> and sent with the consent proof, so the same person keeps one identity across devices and you can find their proof later. A token passed this way is flagged as <em>custom</em>.</p>
+  <p>Priority: <code>?axeptio_token=</code> in the URL, then <code>token</code>, then a <code>data-token</code> attribute on the script tag, then the token already in the visitor's cookie, then a generated one. If a selector or variable resolves to nothing, the SDK generates a random token.</p>`,
+  info:`<strong>tokenInstance vs token</strong><p>The help center documents <code>tokenInstance</code>, but that is the SDK's internal object. Pass a string in <code>token</code>.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  token: "getVar:app.currentUser.id",
+};`,
+  illus:`<div class="flow">
+    <div class="st"><b>?axeptio_token=…</b><small>URL wins</small></div><div class="arr">→</div>
+    <div class="st on"><b>token</b><small>string or innerHTML: attr: value: getVar:</small></div><div class="arr">→</div>
+    <div class="st"><b>data-token</b><small>script tag attribute</small></div><div class="arr">→</div>
+    <div class="st"><b>$$token in cookie</b><small>returning visitor</small></div><div class="arr">→</div>
+    <div class="st"><b>Generated</b><small>26 random chars</small></div></div>`,
+  illusCap:'First source that yields a value wins.',
+  see:['tokenInstance','userCrossCookiesDomain'],
+},
+{
+  key:'tokenInstance', status:'internal', tcf:false, type:'object (internal Token class)', def:'created by the SDK',
+  gtm:'Don\'t set', tags:['internal','be careful'],
+  summary:'The SDK\'s internal token object. Listed in the help center, but you should pass <code>token</code> instead.',
+  body:`<p>The SDK expects an instance of its own Token class here (<code>{ value, existing, custom }</code>). A plain string assigned to <code>tokenInstance</code> is copied as is and breaks the code that later reads <code>tokenInstance.value</code>. Use <a href="#token"><code>token</code></a>. Reading <code>axeptioSDK.getToken()</code> at runtime is the safe way to get the current value.</p>`,
+  example:`// Do this instead of tokenInstance
+window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  token: "user-123",
+};`,
+  see:['token'],
+},
+/* ---------------------------------------------------------------- cross-domain */
+{
+  key:'userCrossCookiesDomain', status:'sdk', tcf:true, type:'string[] (domains)', def:'none',
+  gtm:'Additional Axeptio Settings row with a JSON array, e.g. <code>["example.ca"]</code>', tags:['cross-domain','be careful'],
+  summary:'After a visitor completes their choice, loads a hidden iframe on each listed domain to pass the consent token there.',
+  body:`<p>For each domain, the SDK injects <code>&lt;iframe src="https://&lt;domain&gt;?axeptio_token=&lt;token&gt;"&gt;</code> (0×0, hidden) and removes it on load, error or after 10 seconds. The target site must run Axeptio with the same project and the same configuration so it can adopt the token.</p>`,
+  warn:`<strong>Unreliable in modern browsers</strong><p>Safari, Firefox and Chrome's tracking protections block or partition third-party cookies set inside iframes, so the other domain often never stores the consent. Prefer the documented link-decoration script ("Share consent across different domains"), which adds <code>axeptio_token</code> to outgoing links.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  userCrossCookiesDomain: ["example.ca", "example.fr"],
+};`,
+  illus:`<div class="mono">&lt;iframe src="https://example.ca?axeptio_token=q9XrT…" style="width:0;height:0;display:none"&gt;
+&lt;iframe src="https://example.fr?axeptio_token=q9XrT…" style="width:0;height:0;display:none"&gt;</div>`,
+  illusCap:'Injected once, right after the visitor saves a complete choice.',
+  see:['userCookiesDomain','token'],
+},
+/* ---------------------------------------------------------------- network */
+{
+  key:'proxyBaseUrl', status:'sdk', tcf:false, type:'string (absolute URL)', def:'none',
+  gtm:'First-party proxy base URL field (a row is ignored)', tags:['network','useful'],
+  summary:'Routes every request the SDK makes after boot through your own host (first-party proxy, server-side GTM).',
+  body:`<p>When set, the SDK rebuilds <code>configUrl</code>, <code>apiUrl</code> and <code>postConsentUrl</code> on top of it. The project file, consent POSTs, lazy chunks, fonts, favicons and partner templates are then requested under <code>/client</code>, <code>/api/v1</code>, <code>/static</code>, <code>/fonts</code>, <code>/favicons</code> and <code>/static-eu</code> of your base URL. The script <code>sdk.js</code> itself still loads from wherever your snippet points.</p>
+  <p>The value is normalized and written back to <code>window.axeptioSettings.proxyBaseUrl</code>; an unusable value is deleted from the object. If the proxy fails to serve the project file, the SDK falls back to Axeptio's own endpoint and remembers that choice in browser storage. The <a href="https://github.com/axeptio/axeptio-sgtm-public-template">Axeptio sGTM template</a> is a ready-made proxy.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  proxyBaseUrl: "https://sgtm.example.com/axeptio",
+};`,
+  illus:`<div class="vs"><div><h5>unset</h5><div class="mono">GET  client.axept.io/projectconfigurations/brands/&lt;id&gt;.json
+POST api.axept.io/v1/app/…</div></div>
+    <div><h5><code>"https://sgtm.example.com/axeptio"</code></h5><div class="mono">GET  sgtm.example.com/axeptio/client/…/&lt;id&gt;.json
+POST sgtm.example.com/axeptio/api/v1/app/…</div></div></div>`,
+  see:['postConsentUrl','configUrl','apiUrl','directConfigUrl'],
+},
+{
+  key:'postConsentUrl', status:'sdk', tcf:false, type:'string (URL)', def:'<code>"https://api.axept.io/v1/app"</code>',
+  gtm:'Server-side URL field (wins over the proxy for consent)', tags:['network'],
+  summary:'Endpoint the consent proofs are POSTed to.',
+  body:`<p>Point it at a server-side container that forwards consents to Axeptio, typically paired with the sGTM template. Rewritten automatically when <a href="#proxyBaseUrl"><code>proxyBaseUrl</code></a> is set; with both in GTM, the Server-side URL field wins for consent, so leave it empty unless the two hosts really differ.</p>`,
+  warn:`<strong>The endpoint must forward to Axeptio</strong><p>If it doesn't, consents are not recorded in the Axeptio processing log and you lose your proofs of consent.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  postConsentUrl: "https://sgtm.example.com/consent",
+};`,
+  see:['proxyBaseUrl','apiUrl'],
+},
+{
+  key:'apiUrl', status:'doc', tcf:false, type:'string (URL)', def:'<code>"https://api.axept.io/v1"</code>',
+  gtm:'Additional Axeptio Settings row', tags:['network'],
+  summary:'Base URL of the Axeptio API used for consent-proof requests (server-side storage of proofs).',
+  body:`<p>Rewritten automatically when <a href="#proxyBaseUrl"><code>proxyBaseUrl</code></a> is set. Change it only to route API calls through your own server; the consent POST itself goes to <a href="#postConsentUrl"><code>postConsentUrl</code></a>.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  apiUrl: "https://consent-api.example.com/v1",
+};`,
+  see:['postConsentUrl','proxyBaseUrl'],
+},
+{
+  key:'configUrl', status:'sdk', tcf:false, type:'string (URL)', def:'<code>"https://client.axept.io/projectconfigurations/brands"</code>',
+  gtm:'Additional Axeptio Settings row', tags:['network','be careful'],
+  summary:'Base URL the published project file is fetched from (<code>&lt;configUrl&gt;/&lt;clientId&gt;.json</code>).',
+  body:`<p>Rewritten automatically by <a href="#proxyBaseUrl"><code>proxyBaseUrl</code></a>. The response headers <code>X-Viewer-Country</code> and <code>X-Viewer-Country-Region</code> are what the SDK uses for geolocation, so a custom endpoint must pass them through or every visitor becomes <code>Unknown</code>.</p>`,
+  danger:`<strong>Breaking geolocation is easy here</strong><p>Without the two <code>X-Viewer-*</code> headers, location-based display can't match any region and visitors get the fallback (or no banner if a visibility rule is on).</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  configUrl: "https://cdn.example.com/axeptio/projectconfigurations/brands",
+};`,
+  see:['proxyBaseUrl','countryCode'],
+},
+{
+  key:'directConfigUrl', status:'internal', tcf:false, type:'string (URL)', def:'set by the SDK when <code>proxyBaseUrl</code> is on',
+  gtm:'Don\'t set', tags:['internal','network'],
+  summary:'Fallback origin for the project file when the proxy fails. Computed by the SDK from <code>proxyBaseUrl</code>.',
+  body:`<p>When <code>proxyBaseUrl</code> is set, the SDK overwrites this with Axeptio's direct endpoint. If a request through the proxy fails, it retries here and keeps using the direct origin afterwards (the switch is remembered in browser storage).</p>`,
+  example:`// Read-only: inspect after boot
+console.log(axeptioSDK.settings.directConfigUrl);`,
+  see:['proxyBaseUrl'],
+},
+{
+  key:'sdkVersion', status:'sdk', tcf:true, type:'string "X.Y.Z"', def:'none (latest build)',
+  gtm:'Additional Axeptio Settings row', tags:['network','override','be careful','debug'],
+  summary:'Pins a specific SDK release. The loaded sdk.js fetches <code>sdk-vX.Y.Z.js</code> and hands over to it.',
+  values:[
+    ['unset','Latest release.'],
+    ['"1.16.4"','Loads <code>static.axept.io/sdk-v1.16.4.js</code> (same flavor as the script you loaded: sdk, sdk-slim, sdk-xslim, sdk-nolazyload).'],
+    ['anything else','Ignored with a console warning (<code>expected X.Y.Z</code>), latest build loads.'],
+  ],
+  body:`<p>The URL hash <code>#axeptio_v=X.Y.Z</code> does the same for one page view and wins over the setting. If the pinned file fails to load, the SDK warns and boots the latest build instead. The <code>nonce</code> and <code>data-id</code> are carried over to the pinned script.</p>`,
+  warn:`<strong>A pinned site gets no fixes</strong><p>Use it to work around a regression for a few days, then remove it. Long-term pins miss bug fixes and regulation updates.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  sdkVersion: "1.16.4", // temporary, remove once fixed
+};`,
+  see:['nonce'],
+},
+/* ---------------------------------------------------------------- security / DOM */
+{
+  key:'nonce', status:'sdk', tcf:true, type:'string', def:'none',
+  gtm:'Additional Axeptio Settings row (or a GTM variable holding the nonce)', tags:['security','useful'],
+  summary:'CSP nonce the SDK adds to the scripts and stylesheets it injects, for sites with a strict Content-Security-Policy.',
+  body:`<p>Read directly from <code>window.axeptioSettings.nonce</code>. Applied to pinned or preview SDK scripts, scripts the SDK injects and the font stylesheet. If <code>fonts.axept.io</code> is blocked by CSP, the SDK falls back to Google Fonts and logs a warning. You still need to allow Axeptio's hosts in your policy (see the CSP article in the help center) and add the same nonce to your own inline snippet.</p>`,
+  example:`<script nonce="r4nd0m">
+window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  nonce: "r4nd0m", // same value as the page's CSP nonce
+};
+<\/script>`,
+  exampleLang:'html',
+  see:['sdkVersion'],
+},
+{
+  key:'mountClassName', status:'doc', tcf:false, type:'string', def:'<code>"axeptio_mount"</code>',
+  gtm:'Additional Axeptio Settings row', tags:['be careful'],
+  summary:'CSS class of the <code>&lt;div&gt;</code> the banner (WebsiteOverlay) and embedded widgets are mounted in.',
+  body:`<p>The overlay container is <code>&lt;div id="axeptio_overlay" class="axeptio_mount"&gt;</code>. Rename the class only if it clashes with your own CSS. A <code>data-mount-classname</code> attribute on the script tag wins.</p>`,
+  warn:`<strong>Custom CSS targeting .axeptio_mount</strong><p>Overrides written against the default class stop applying after a rename.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  mountClassName: "consent-root",
+};`,
+  illus:`<div class="mono">&lt;div id="axeptio_overlay" class="<mark>consent-root</mark>" data-project-id="…" data-nosnippet&gt;…&lt;/div&gt;</div>`,
+},
+{
+  key:'openCookiesWidgetIfVendorsMismatch', status:'doc', tcf:false, type:'boolean', def:'<code>false</code>',
+  gtm:'Additional Axeptio Settings row', tags:['ignore'],
+  summary:'Documented as "reopen the banner when the configuration\'s vendors differ from the visitor\'s saved vendors". No code reads it in the current SDK.',
+  body:`<p>The setting is declared with its default, but nothing else in sdk.js ${'1.16.5'} reads it (the whole bundle was searched), so setting it changes nothing today.</p>`,
+  warn:`<strong>Don't rely on it</strong><p>If you see it in an old snippet, it's harmless but dead. Remove it to keep the snippet honest.</p>`,
+  example:`// No effect in the current SDK
+window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  openCookiesWidgetIfVendorsMismatch: true,
+};`,
+},
+{
+  key:'rejectCookiesOnInit', status:'sdk', tcf:false, type:'boolean', def:'unset',
+  gtm:'Additional Axeptio Settings row', tags:['be careful','override'],
+  summary:'When the cookies widget mounts, it immediately runs "refuse all" for the visitor, without any interaction.',
+  values:[['unset / false','Normal behavior.'],['true','On mount, the widget runs the same handler as the refuse-all button: every vendor is saved as refused.']],
+  body:`<p>Undocumented, and Axeptio doesn't say what it's for. The refusal is a real choice, saved in the cookies like any other, so the banner doesn't ask again until the choice expires.</p>`,
+  danger:`<strong>Records refusals nobody made</strong><p>Every visitor is stored as having refused everything, and analytics will show a 0% acceptance rate. Never ship it on a normal website.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_PROJECT_ID",
+  rejectCookiesOnInit: true, // records a refusal for every visitor
+};`,
+},
+/* ---------------------------------------------------------------- internal */
+{
+  key:'platform', status:'internal', tcf:false, type:'string', def:'none',
+  gtm:'Set to <code>"tms-gtm"</code> by the GTM template', tags:['internal','debug'],
+  summary:'Label of the integration that loaded the SDK (GTM template, CMS plugins). Sent with Axeptio\'s usage analytics.',
+  body:`<p>Has no effect on the banner or on consent. Axeptio's own integrations set it so usage can be attributed to them. Leave it to them.</p>`,
+  example:`// What the Axeptio GTM template sets
+window.axeptioSettings = { clientId: "YOUR_PROJECT_ID", platform: "tms-gtm" };`,
+},
+{
+  key:'appSDKMode', status:'internal', tcf:true, type:'boolean', def:'<code>false</code>',
+  gtm:'Don\'t set', tags:['internal','be careful'],
+  summary:'Mode used by Axeptio\'s mobile app SDKs when the banner runs inside a webview.',
+  body:`<p>Hides the floating Axeptio button, stops the SDK from saving consents to the Axeptio API and from restoring them by token, and adapts the overlay layout. The native app SDK handles storage instead. On a website it means no proof of consent is recorded.</p>`,
+  example:`// Set by Axeptio's mobile SDKs only
+window.axeptioSettings = { clientId: "YOUR_PROJECT_ID", appSDKMode: true };`,
+},
+{
+  key:'restrictedMode', status:'internal', tcf:false, type:'boolean', def:'<code>false</code>',
+  gtm:'Don\'t set', tags:['internal','ignore'],
+  summary:'Set by the SDK when the project\'s domain restriction doesn\'t allow the current site. Your value is overwritten.',
+  body:`<p>After the project file loads, the SDK evaluates the domain restriction rules and writes the result here. When true, it stops writing consent cookies and sending its analytics events, and logs why in the console. To fix a site stuck in restricted mode, add its domain to the project's verified domains.</p>`,
+  example:`// Read-only: check whether this site is restricted
+_axcb.push(function (sdk) { console.log(sdk.settings.restrictedMode); });`,
+},
+{
+  key:'countryCode', status:'internal', tcf:false, type:'string', def:'from <code>X-Viewer-Country</code>, else <code>"Unknown"</code>',
+  gtm:'Don\'t set', tags:['internal','ignore','geolocation','debug'],
+  summary:'Visitor\'s country as detected by Axeptio\'s CDN. Overwritten on every page, so you can\'t fake a country with it.',
+  body:`<p>Filled from the <code>X-Viewer-Country</code> response header of the project file request. Useful to read when debugging which banner a visitor got. To test other countries, use a VPN or simulate the selection with a tool such as Cookies Atlas.</p>`,
+  example:`_axcb.push(function (sdk) {
+  console.log(sdk.settings.countryCode, sdk.settings.subdivisionCode);
+});`,
+  see:['subdivisionCode','reglementation'],
+},
+{
+  key:'subdivisionCode', status:'internal', tcf:false, type:'string', def:'from <code>X-Viewer-Country-Region</code>, else <code>"Unknown"</code>',
+  gtm:'Don\'t set', tags:['internal','ignore','geolocation','debug'],
+  summary:'Visitor\'s region (ISO 3166-2 suffix, e.g. <code>QC</code>, <code>CA</code>) as detected by the CDN. Overwritten on every page.',
+  body:`<p>Filled from the <code>X-Viewer-Country-Region</code> header. Together with <code>countryCode</code> it drives subdivision matches (Québec, US states).</p>`,
+  example:`_axcb.push(function (sdk) { console.log(sdk.settings.subdivisionCode); });`,
+  see:['countryCode','reglementation'],
+},
+{
+  key:'reglementation', status:'internal', tcf:false, type:'string', def:'computed',
+  gtm:'Don\'t set', tags:['internal','ignore','geolocation','debug'],
+  summary:'Regulation the SDK derived from the visitor\'s location. Recomputed whenever a configuration is chosen.',
+  values:[['"gpdr"','EU/EEA (spelled that way in the SDK)'],['"uk_gdpr"','United Kingdom'],['"fadp"','Switzerland'],['"ccpa"','US privacy states, rest of Canada'],['"gpp"','Other US states'],['"lgpd"','Brazil'],['"loi25"','Québec']],
+  body:`<p>Used for the "regulation" step of location-based display (a configuration targeting a regulation rather than a country). Read it when debugging why a regulation-based configuration did or didn't win.</p>`,
+  example:`_axcb.push(function (sdk) { console.log(sdk.settings.reglementation); });`,
+  see:['countryCode','isFallback'],
+},
+{
+  key:'isFallback', status:'internal', tcf:false, type:'boolean', def:'computed',
+  gtm:'Don\'t set', tags:['internal','ignore','geolocation','debug'],
+  summary:'True when location-based display matched nothing and the geolocation fallback configuration was served.',
+  body:`<p>Reset to <code>false</code> each time a configuration is chosen. A high share of fallback visitors usually means a region is missing from your configurations.</p>`,
+  example:`_axcb.push(function (sdk) { console.log("fallback?", sdk.settings.isFallback); });`,
+  see:['reglementation'],
+},
+{
+  key:'userLanguage', status:'internal', tcf:false, type:'string', def:'computed',
+  gtm:'Don\'t set', tags:['internal','ignore','language','debug'],
+  summary:'The language the SDK actually used for selection: <code>&lt;html lang&gt;</code> or the browser language, depending on <code>useDocumentLang</code>.',
+  body:`<p>Overwritten each time a configuration is chosen. Read it to check that <code>useDocumentLang</code> does what you expect on a given page.</p>`,
+  example:`_axcb.push(function (sdk) { console.log(sdk.settings.userLanguage); });`,
+  see:['useDocumentLang'],
+},
+{
+  key:'cookiesConfig', status:'internal', tcf:false, type:'object', def:'computed',
+  gtm:'Don\'t set', tags:['internal','ignore','debug'],
+  summary:'The configuration object that was served (steps, vendors, settings). Filled by the SDK after selection.',
+  body:`<p>Overwritten once the configuration is chosen. Its <code>name</code> is what <code>cookiesVersion</code> matches against.</p>`,
+  example:`_axcb.push(function (sdk) { console.log(sdk.settings.cookiesConfig && sdk.settings.cookiesConfig.name); });`,
+  see:['cookiesVersion'],
+},
+/* ---------------------------------------------------------------- TCF only */
+{
+  key:'projectId', status:'sdk', tcf:'only', type:'string (24 hex chars)', def:'none',
+  gtm:'Project ID field (Axeptio product: Publishers)', tags:[],
+  summary:'TCF SDK only: alternative name for <code>clientId</code>.',
+  body:`<p>The Publishers SDK (<code>tcf/sdk.js</code>) reads <code>projectId</code> or <code>clientId</code>. The Brands SDK ignores <code>projectId</code>. Use <code>clientId</code> everywhere to keep one spelling.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_TCF_PROJECT_ID", // projectId works too in tcf/sdk.js
+};`,
+  see:['clientId','configurationId'],
+},
+{
+  key:'configurationId', status:'sdk', tcf:'only', type:'string (configuration ID)', def:'none',
+  gtm:'Cookies Version field, or a row', tags:['override'],
+  summary:'TCF SDK only: forces a TCF configuration by its ID.',
+  body:`<p>The TCF equivalent of pinning a configuration. The Brands SDK ignores it; there, use <a href="#cookiesVersion"><code>cookiesVersion</code></a> with the configuration name.</p>`,
+  example:`window.axeptioSettings = {
+  clientId: "YOUR_TCF_PROJECT_ID",
+  configurationId: "64f0c2a1b2c3d4e5f6a7b8c9",
+};`,
+  see:['cookiesVersion','projectId'],
+},
+];
+
+/* ==========================================================================
+   RENDERING
+   ========================================================================== */
+const $ = (s, el=document) => el.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const escCode = (s) => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const STATUS = { doc:'Documented', sdk:'SDK only', internal:'Internal' };
+
+function highlight(code, lang){
+  // Tiny tokenizer for JS (and the JS inside HTML examples). Input is raw text.
+  const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|(\b\d+(?:\.\d+)?\b)|\b(true|false|null|undefined|function|return|var|let|const|new|window|document|if|else)\b|(&lt;\/?[a-z]+|&gt;)|([A-Za-z_$][\w$]*)(?=\s*:)|([A-Za-z_$][\w$]*)(?=\s*\()/g;
+  return escCode(code).replace(re, (m, c, s, n, k, tag, p, f) =>
+    c ? `<span class="t-c">${c}</span>` : s ? `<span class="t-s">${s}</span>` : n ? `<span class="t-n">${n}</span>` :
+    k ? `<span class="t-k">${k}</span>` : tag ? `<span class="t-k">${tag}</span>` : p ? `<span class="t-p">${p}</span>` : `<span class="t-f">${f}</span>`);
+}
+function codeBlock(code, lang='js'){
+  return `<div class="code"><span class="lang">${lang}</span><button class="copy" type="button">Copy</button><pre><code>${highlight(code, lang)}</code></pre></div>`;
+}
+function tagEl(t){ const d = TAGS[t]; return `<span class="tag" data-tag="${esc(t)}" style="--c:${d.c}" title="${esc(d.d)}"><i></i>${esc(t)}</span>`; }
+
+function card(s){
+  const tcf = s.tcf === 'only' ? '<span class="badge sdkflav">TCF only</span>' : s.tcf ? '<span class="badge sdkflav">TCF</span>' : '';
+  const vals = s.values ? `<div><h4>Accepted values</h4><table class="values"><thead><tr><th>Value</th><th>Effect</th></tr></thead><tbody>${
+    s.values.map(([v, d]) => `<tr><td><code>${esc(v)}</code></td><td>${d}</td></tr>`).join('')}</tbody></table></div>` : '';
+  const callouts = ['danger','warn','info'].filter(k => s[k]).map(k => `<div class="callout ${k}">${s[k]}</div>`).join('');
+  const illus = s.illus ? `<div><h4>Effect</h4><div class="ill">${s.illus}</div>${s.illusCap ? `<div class="ill-cap">${s.illusCap}</div>` : ''}</div>` : '';
+  const see = s.see && s.see.length ? `<div class="tags" style="font-size:14px;color:var(--text-muted)">See also: ${s.see.map(k => `<a href="#${k}"><code>${k}</code></a>`).join(' ')}</div>` : '';
+  return `<article class="card" id="${s.key}" data-key="${s.key}">
+    <div class="card-head">
+      <div class="title"><h3><a href="#${s.key}">${s.key}</a></h3><span class="badge ${s.status}">${STATUS[s.status]}</span>${tcf}<a class="anchor" href="#${s.key}" aria-label="Link to ${s.key}">#</a></div>
+      <p class="summary">${s.summary}</p>
+      ${s.tags.length ? `<div class="tags">${s.tags.map(tagEl).join('')}</div>` : ''}
+    </div>
+    <dl class="facts">
+      <div><dt>Type</dt><dd><code>${esc(s.type)}</code></dd></div>
+      <div><dt>SDK default</dt><dd>${s.def}</dd></div>
+      <div><dt>In the GTM template</dt><dd>${s.gtm}</dd></div>
+    </dl>
+    <div class="card-body">
+      <div class="prose">${s.body}</div>
+      ${vals}${callouts}${illus}
+      <div><h4>Example</h4>${codeBlock(s.example, s.exampleLang || 'js')}</div>
+      ${see}
+    </div>
+  </article>`;
+}
+
+// Search index: plain text of everything on a card, lowercased.
+const strip = (h) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+SETTINGS.forEach(s => {
+  s._key = s.key.toLowerCase();
+  s._text = [s.key, s.type, strip(s.def), strip(s.gtm), s.tags.join(' '), STATUS[s.status], s.tcf ? 'tcf' : '', strip(s.summary), strip(s.body),
+    (s.values || []).map(v => v[0] + ' ' + strip(v[1])).join(' '), strip(s.warn), strip(s.danger), strip(s.info), s.example].join(' ').toLowerCase();
+});
+
+function render(){
+  $('#list').innerHTML = SETTINGS.map(card).join('');
+  document.querySelectorAll('[data-code]').forEach(el => { el.outerHTML = codeBlock(el.textContent.replace(/^\n/, ''), el.dataset.code); });
+  // TOC
+  const groups = [['Documented','doc'],['SDK only','sdk'],['Internal','internal']];
+  $('#toc').innerHTML = `<a class="plain" href="#how">How it's read</a><a class="plain" href="#overrides">Other overrides</a>` + groups.map(([label, st]) =>
+    `<h4>${label}</h4>` + SETTINGS.filter(s => s.status === st).map(s => `<a class="${st}" href="#${s.key}" data-toc="${s.key}"><span class="dot"></span>${s.key}</a>`).join('')).join('');
+  // Legend
+  $('#legend').innerHTML = Object.keys(TAGS).map(t => `<div>${tagEl(t)}<span>${esc(TAGS[t].d)}</span></div>`).join('');
+  document.querySelectorAll('.bv').forEach(e => e.textContent = SDK_RELEASE);
+  $('#buildline').textContent = `Checked against sdk.js ${SDK_RELEASE} on ${CHECKED} · ${SETTINGS.length} keys`;
+}
+
+/* Filters ------------------------------------------------------------------ */
+const state = { q:'', tags:new Set(), status:new Set(), sdk:'', match:'any' };
+function buildFilters(){
+  const count = (fn) => SETTINGS.filter(fn).length;
+  const tagChips = Object.keys(TAGS).map(t => `<button class="chip" type="button" aria-pressed="false" data-ftag="${esc(t)}" style="--c:${TAGS[t].c}"><i></i>${esc(t)} <span class="n">${count(s => s.tags.includes(t))}</span></button>`).join('');
+  const stChips = Object.entries(STATUS).map(([k, v]) => `<button class="chip" type="button" aria-pressed="false" data-fstatus="${k}" style="--c:${k==='doc'?'var(--good)':k==='sdk'?'var(--warning)':'var(--critical)'}"><i></i>${v} <span class="n">${count(s => s.status === k)}</span></button>`).join('');
+  $('#filters').innerHTML = `<div class="fgroup"><span>Tags</span>${tagChips}<span class="mode" role="group" aria-label="Tag matching"><button type="button" data-match="any" aria-pressed="true" title="Show settings with at least one selected tag">any</button><button type="button" data-match="all" aria-pressed="false" title="Show settings with every selected tag">all</button></span></div>
+    <div class="fgroup"><span>Source</span>${stChips}</div>
+    <div class="fgroup"><span>SDK</span><button class="chip" type="button" aria-pressed="false" data-fsdk="brands" style="--c:var(--link)"><i></i>Brands <span class="n">${count(s => s.tcf !== 'only')}</span></button><button class="chip" type="button" aria-pressed="false" data-fsdk="tcf" style="--c:var(--link)"><i></i>TCF <span class="n">${count(s => s.tcf)}</span></button>
+    <button class="clear hidden" id="clear" type="button">Clear filters</button></div>`;
+}
+
+function matches(s){
+  if (state.status.size && !state.status.has(s.status)) return false;
+  if (state.sdk === 'brands' && s.tcf === 'only') return false;
+  if (state.sdk === 'tcf' && !s.tcf) return false;
+  if (state.tags.size){
+    const has = [...state.tags].map(t => s.tags.includes(t));
+    if (state.match === 'all' ? !has.every(Boolean) : !has.some(Boolean)) return false;
+  }
+  if (state.q){
+    const words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.every(w => s._text.includes(w))) return false;
+  }
+  return true;
+}
+function score(s){
+  if (!state.q) return 0;
+  const q = state.q.toLowerCase().trim();
+  if (s._key === q) return 100;
+  if (s._key.startsWith(q)) return 60;
+  if (s._key.includes(q.replace(/\s+/g, ''))) return 40;
+  return 0;
+}
+
+function apply(push=true){
+  const shown = SETTINGS.filter(matches).sort((a, b) => score(b) - score(a) || SETTINGS.indexOf(a) - SETTINGS.indexOf(b));
+  const list = $('#list');
+  const nodes = Object.fromEntries([...list.children].map(n => [n.dataset.key, n]));
+  SETTINGS.forEach(s => nodes[s.key].classList.toggle('hidden', !shown.includes(s)));
+  shown.forEach(s => list.appendChild(nodes[s.key]));
+  document.querySelectorAll('[data-toc]').forEach(a => a.classList.toggle('hidden', !shown.some(s => s.key === a.dataset.toc)));
+  const filtered = state.q || state.tags.size || state.status.size || state.sdk;
+  $('#intro').classList.toggle('hidden', !!filtered);
+  $('#empty').classList.toggle('hidden', shown.length > 0);
+  $('#count').textContent = filtered ? `${shown.length} of ${SETTINGS.length}` : `${SETTINGS.length} settings`;
+  $('#clear').classList.toggle('hidden', !filtered);
+  document.querySelectorAll('[data-ftag]').forEach(b => b.setAttribute('aria-pressed', state.tags.has(b.dataset.ftag)));
+  document.querySelectorAll('[data-fstatus]').forEach(b => b.setAttribute('aria-pressed', state.status.has(b.dataset.fstatus)));
+  document.querySelectorAll('[data-fsdk]').forEach(b => b.setAttribute('aria-pressed', state.sdk === b.dataset.fsdk));
+  document.querySelectorAll('[data-match]').forEach(b => b.setAttribute('aria-pressed', state.match === b.dataset.match));
+  markText(shown);
+  if (push) syncUrl();
+}
+
+function markText(shown){
+  // Highlight search words in summaries and titles only (cheap, keeps code blocks intact).
+  const words = state.q.toLowerCase().split(/\s+/).filter(w => w.length > 1);
+  shown.forEach(s => {
+    const el = $(`#${CSS.escape(s.key)} .summary`);
+    if (!el) return;
+    el.innerHTML = s.summary;
+    if (!words.length) return;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const texts = []; while (walker.nextNode()) texts.push(walker.currentNode);
+    const re = new RegExp('(' + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi');
+    texts.forEach(t => {
+      if (!re.test(t.nodeValue)) return; re.lastIndex = 0;
+      const span = document.createElement('span');
+      span.innerHTML = esc(t.nodeValue).replace(re, '<mark>$1</mark>');
+      t.replaceWith(span);
+    });
+  });
+}
+
+function syncUrl(){
+  const p = new URLSearchParams();
+  if (state.q) p.set('q', state.q);
+  if (state.tags.size) p.set('tags', [...state.tags].join(','));
+  if (state.match === 'all') p.set('match', 'all');
+  if (state.status.size) p.set('source', [...state.status].join(','));
+  if (state.sdk) p.set('sdk', state.sdk);
+  const qs = p.toString();
+  history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+}
+function readUrl(){
+  const p = new URLSearchParams(location.search);
+  state.q = p.get('q') || '';
+  state.tags = new Set((p.get('tags') || '').split(',').filter(t => TAGS[t]));
+  state.match = p.get('match') === 'all' ? 'all' : 'any';
+  state.status = new Set((p.get('source') || '').split(',').filter(t => STATUS[t]));
+  state.sdk = ['brands','tcf'].includes(p.get('sdk')) ? p.get('sdk') : '';
+  $('#q').value = state.q;
+}
+
+/* Events ------------------------------------------------------------------- */
+function wire(){
+  let t;
+  $('#q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value.trim(); apply(); }, 80); });
+  $('#q').addEventListener('keydown', e => {
+    if (e.key === 'Escape'){ e.target.value = ''; state.q = ''; apply(); }
+    if (e.key === 'Enter'){ const first = [...$('#list').children].find(n => !n.classList.contains('hidden')); if (first) first.scrollIntoView({behavior:'smooth'}); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement !== $('#q') && !/input|textarea/i.test(document.activeElement.tagName)){ e.preventDefault(); $('#q').focus(); $('#q').select(); }
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button, .tag');
+    if (!b) return;
+    if (b.dataset.ftag || b.classList.contains('tag')){
+      const tg = b.dataset.ftag || b.dataset.tag;
+      state.tags.has(tg) ? state.tags.delete(tg) : state.tags.add(tg);
+      if (b.classList.contains('tag')) window.scrollTo({top:0, behavior:'smooth'});
+      apply();
+    } else if (b.dataset.fstatus){
+      state.status.has(b.dataset.fstatus) ? state.status.delete(b.dataset.fstatus) : state.status.add(b.dataset.fstatus); apply();
+    } else if (b.dataset.fsdk){
+      state.sdk = state.sdk === b.dataset.fsdk ? '' : b.dataset.fsdk; apply();
+    } else if (b.dataset.match){
+      state.match = b.dataset.match; apply();
+    } else if (b.id === 'clear'){
+      state.q = ''; $('#q').value = ''; state.tags.clear(); state.status.clear(); state.sdk = ''; state.match = 'any'; apply();
+    } else if (b.classList.contains('copy')){
+      const txt = b.parentElement.querySelector('code').innerText;
+      navigator.clipboard.writeText(txt).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); }, () => { b.textContent = 'Select & copy'; });
+    } else if (b.id === 'theme'){
+      const root = document.documentElement;
+      const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('axs-theme', root.dataset.theme); } catch (_) {}
+    } else if (b.id === 'expand'){
+      const bodies = document.querySelectorAll('.card-body, .card .facts');
+      const collapse = b.textContent.startsWith('Collapse');
+      bodies.forEach(x => x.classList.toggle('hidden', collapse));
+      b.textContent = collapse ? 'Expand all' : 'Collapse all';
+    }
+  });
+  // Current section in the TOC
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting){
+      document.querySelectorAll('[data-toc]').forEach(a => a.classList.toggle('cur', a.dataset.toc === en.target.id));
+    }});
+  }, { rootMargin:'-240px 0px -55% 0px' });
+  document.querySelectorAll('.card').forEach(c => io.observe(c));
+}
+
+try { const th = localStorage.getItem('axs-theme'); if (th) document.documentElement.dataset.theme = th; } catch (_) {}
+render(); buildFilters(); readUrl(); wire(); apply(false);
+if (location.hash){ const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) setTimeout(() => el.scrollIntoView(), 50); }
+</script>
+</body>
+</html>
