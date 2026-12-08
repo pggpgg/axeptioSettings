@@ -104,6 +104,18 @@ nav.toc a.doc .dot{background:var(--good)}
 nav.toc a.sdk .dot{background:var(--warning)}
 nav.toc a.internal .dot{background:var(--critical)}
 nav.toc a.plain{font-family:var(--font-body);font-size:14px}
+nav.toc .pinrow{display:flex;align-items:center;border-radius:6px}
+nav.toc .pinrow a{flex:1;min-width:0}
+nav.toc .pinrow .unpin{opacity:0;border:0;background:none;color:var(--text-muted);cursor:pointer;font-size:15px;line-height:1;padding:2px 6px;border-radius:5px}
+nav.toc .pinrow:hover .unpin,nav.toc .pinrow .unpin:focus-visible{opacity:1}
+nav.toc .pinrow .unpin:hover{color:var(--critical);background:var(--surface-2)}
+nav.toc .pin-empty{color:var(--text-muted);font-size:13px;padding:2px 8px;line-height:1.4}
+nav.toc .pin-empty svg{width:12px;height:12px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:2}
+.pin{margin-left:auto;border:1px solid transparent;background:none;color:var(--text-muted);border-radius:8px;width:32px;height:32px;display:grid;place-items:center;cursor:pointer;flex:none}
+.pin svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transform:rotate(0deg);transition:transform .15s}
+.pin:hover{border-color:var(--border-strong);color:var(--text-primary);background:var(--surface-2)}
+.pin[aria-pressed=true]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent-hover)}
+.pin[aria-pressed=true] svg{fill:currentColor;transform:rotate(-30deg)}
 main{min-width:0}
 
 /* Intro */
@@ -1041,7 +1053,7 @@ function card(s){
   const see = s.see && s.see.length ? `<div class="tags" style="font-size:14px;color:var(--text-muted)">See also: ${s.see.map(k => `<a href="#${k}"><code>${k}</code></a>`).join(' ')}</div>` : '';
   return `<article class="card" id="${s.key}" data-key="${s.key}">
     <div class="card-head">
-      <div class="title"><h3><a href="#${s.key}">${s.key}</a></h3><span class="badge ${s.status}">${STATUS[s.status]}</span>${tcf}<a class="anchor" href="#${s.key}" aria-label="Link to ${s.key}">#</a></div>
+      <div class="title"><h3><a href="#${s.key}">${s.key}</a></h3><span class="badge ${s.status}">${STATUS[s.status]}</span>${tcf}<a class="anchor" href="#${s.key}" aria-label="Link to ${s.key}">#</a><button class="pin" type="button" data-pin="${s.key}" aria-pressed="${pins.includes(s.key)}" aria-label="Pin ${s.key}" title="Pin to the side menu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.5 3.5l6 6-2.4.9-3.9 3.9.8 4.6-1.6 1.6-4.1-4.1L4 21.7l-1.2-1.2 5.3-5.3L4 11.1l1.6-1.6 4.6.8 3.9-3.9z"/></svg></button></div>
       <p class="summary">${s.summary}</p>
       ${s.tags.length ? `<div class="tags">${s.tags.map(tagEl).join('')}</div>` : ''}
     </div>
@@ -1067,13 +1079,41 @@ SETTINGS.forEach(s => {
     (s.values || []).map(v => v[0] + ' ' + strip(v[1])).join(' '), strip(s.warn), strip(s.danger), strip(s.info), s.example].join(' ').toLowerCase();
 });
 
+/* Pins --------------------------------------------------------------------- */
+// Kept per browser in localStorage. Storage can be unavailable (private modes,
+// embedded previews), so every access is wrapped and pins then last for the page view.
+const PIN_KEY = 'axs-pins';
+const VALID = new Set(SETTINGS.map(s => s.key));
+let pins = [];
+try { pins = (JSON.parse(localStorage.getItem(PIN_KEY)) || []).filter(k => VALID.has(k)); } catch (_) { pins = []; }
+function savePins(){ try { localStorage.setItem(PIN_KEY, JSON.stringify(pins)); } catch (_) {} }
+function renderPins(){
+  const box = $('#toc-pinned');
+  if (!box) return;
+  box.innerHTML = pins.length
+    ? pins.map(k => { const s = SETTINGS.find(x => x.key === k);
+        return `<div class="pinrow"><a class="${s.status}" href="#${k}" data-tocpin="${k}"><span class="dot"></span>${k}</a><button class="unpin" type="button" data-pin="${k}" aria-label="Unpin ${k}" title="Unpin">×</button></div>`; }).join('')
+    : `<div class="pin-empty">Click <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.5 3.5l6 6-2.4.9-3.9 3.9.8 4.6-1.6 1.6-4.1-4.1L4 21.7l-1.2-1.2 5.3-5.3L4 11.1l1.6-1.6 4.6.8 3.9-3.9z"/></svg> on a setting to keep it here.</div>`;
+  document.querySelectorAll('.pin[data-pin]').forEach(b => {
+    const on = pins.includes(b.dataset.pin);
+    b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', (on ? 'Unpin ' : 'Pin ') + b.dataset.pin);
+    b.title = on ? 'Unpin from the side menu' : 'Pin to the side menu';
+  });
+}
+function togglePin(k){
+  pins = pins.includes(k) ? pins.filter(x => x !== k) : [...pins, k];
+  savePins(); renderPins();
+}
+
 function render(){
   $('#list').innerHTML = SETTINGS.map(card).join('');
   document.querySelectorAll('[data-code]').forEach(el => { el.outerHTML = codeBlock(el.textContent.replace(/^\n/, ''), el.dataset.code); });
   // TOC
   const groups = [['Documented','doc'],['SDK only','sdk'],['Internal','internal']];
-  $('#toc').innerHTML = `<a class="plain" href="#how">How it's read</a><a class="plain" href="#overrides">Other overrides</a>` + groups.map(([label, st]) =>
+  $('#toc').innerHTML = `<a class="plain" href="#how">How it's read</a><a class="plain" href="#overrides">Other overrides</a><h4>Pinned</h4><div id="toc-pinned"></div>` + groups.map(([label, st]) =>
     `<h4>${label}</h4>` + SETTINGS.filter(s => s.status === st).map(s => `<a class="${st}" href="#${s.key}" data-toc="${s.key}"><span class="dot"></span>${s.key}</a>`).join('')).join('');
+  renderPins();
   // Legend
   $('#legend').innerHTML = Object.keys(TAGS).map(t => `<div>${tagEl(t)}<span>${esc(TAGS[t].d)}</span></div>`).join('');
   document.querySelectorAll('.bv').forEach(e => e.textContent = SDK_RELEASE);
@@ -1187,6 +1227,15 @@ function wire(){
     if (e.key === '/' && document.activeElement !== $('#q') && !/input|textarea/i.test(document.activeElement.tagName)){ e.preventDefault(); $('#q').focus(); $('#q').select(); }
   });
   document.addEventListener('click', e => {
+    const pinLink = e.target.closest('[data-tocpin]');
+    if (pinLink){
+      // A pinned setting stays reachable even when the current search or filters hide it.
+      const card = document.getElementById(pinLink.dataset.tocpin);
+      if (card && card.classList.contains('hidden')){
+        state.q = ''; $('#q').value = ''; state.tags.clear(); state.status.clear(); state.sdk = ''; state.match = 'any'; apply();
+      }
+      return;
+    }
     const b = e.target.closest('button, .tag');
     if (!b) return;
     if (b.dataset.ftag || b.classList.contains('tag')){
@@ -1210,6 +1259,8 @@ function wire(){
       const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
       root.dataset.theme = dark ? 'light' : 'dark';
       try { localStorage.setItem('axs-theme', root.dataset.theme); } catch (_) {}
+    } else if (b.dataset.pin){
+      togglePin(b.dataset.pin);
     } else if (b.id === 'expand'){
       const bodies = document.querySelectorAll('.card-body, .card .facts');
       const collapse = b.textContent.startsWith('Collapse');
@@ -1220,7 +1271,7 @@ function wire(){
   // Current section in the TOC
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting){
-      document.querySelectorAll('[data-toc]').forEach(a => a.classList.toggle('cur', a.dataset.toc === en.target.id));
+      document.querySelectorAll('[data-toc], [data-tocpin]').forEach(a => a.classList.toggle('cur', (a.dataset.toc || a.dataset.tocpin) === en.target.id));
     }});
   }, { rootMargin:'-240px 0px -55% 0px' });
   document.querySelectorAll('.card').forEach(c => io.observe(c));
