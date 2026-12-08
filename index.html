@@ -279,7 +279,7 @@ window.axeptioSettings = {
   t.parentNode.insertBefore(e, t);
 })(document, "script");
 &lt;/script&gt;</div>
-        <p style="margin-top:12px">The Publishers (TCF) product loads <code>//static.axept.io/tcf/sdk.js</code> instead (with <code>e.type = "module"</code>) and reads only a subset of these keys. Cards show <span class="badge sdkflav">TCF</span> when the TCF SDK reads the key too.</p>
+        <p style="margin-top:12px">The Publishers (TCF) product loads <code>//static.axept.io/tcf/sdk.js</code> instead (with <code>e.type = "module"</code>) and reads only a subset of these keys. Each card shows <span class="badge sdkflav">Brands</span> and/or <span class="badge sdkflav">TCF</span> for the SDKs that read the key.</p>
       </details>
 
       <details class="panel" id="legend-panel">
@@ -1032,7 +1032,8 @@ function codeBlock(code, lang='js'){
 function tagEl(t){ const d = TAGS[t]; return `<span class="tag" data-tag="${esc(t)}" style="--c:${d.c}" title="${esc(d.d)}"><i></i>${esc(t)}</span>`; }
 
 function card(s){
-  const tcf = s.tcf === 'only' ? '<span class="badge sdkflav">TCF only</span>' : s.tcf ? '<span class="badge sdkflav">TCF</span>' : '';
+  const tcf = (s.tcf !== 'only' ? '<span class="badge sdkflav" title="Read by the Brands SDK (sdk.js)">Brands</span>' : '')
+    + (s.tcf ? '<span class="badge sdkflav" title="Read by the Publishers SDK (tcf/sdk.js)">TCF</span>' : '');
   const vals = s.values ? `<div><h4>Accepted values</h4><table class="values"><thead><tr><th>Value</th><th>Effect</th></tr></thead><tbody>${
     s.values.map(([v, d]) => `<tr><td><code>${esc(v)}</code></td><td>${d}</td></tr>`).join('')}</tbody></table></div>` : '';
   const callouts = ['danger','warn','info'].filter(k => s[k]).map(k => `<div class="callout ${k}">${s[k]}</div>`).join('');
