@@ -82,7 +82,7 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-padding-top:250px}
+html{scroll-padding-top:calc(var(--hdr,250px) + 16px)}
 body{margin:0;background:var(--page);color:var(--text-primary);font:16px/1.5 var(--font-body);-webkit-font-smoothing:antialiased}
 a{color:var(--link);text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:2px;text-underline-offset:3px;transition:text-decoration-color .15s}
 a:hover{text-decoration-color:var(--text-primary)}
@@ -131,7 +131,7 @@ button:active{transform:translateY(1px)}
 
 /* Layout */
 .wrap{max-width:1320px;margin:0 auto;padding:28px 24px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px}
-nav.toc{position:sticky;top:250px;align-self:start;max-height:calc(100vh - 270px);overflow:auto;font-size:14px;padding-right:6px}
+nav.toc{position:sticky;top:calc(var(--hdr,250px) + 12px);align-self:start;max-height:calc(100vh - var(--hdr,250px) - 24px);overflow:auto;font-size:14px;padding-right:6px}
 nav.toc h4{font:800 13px var(--font-heading);color:var(--text-primary);margin:18px 0 6px 8px}
 nav.toc a{display:flex;align-items:center;gap:8px;word-break:break-all;color:var(--text-secondary);text-decoration:none;padding:4px 10px;border-radius:8px;font-family:var(--font-mono);font-size:12.5px}
 nav.toc a:hover{background:var(--surface-3);color:var(--text-primary)}
@@ -154,6 +154,15 @@ nav.toc .pin-empty svg{width:12px;height:12px;vertical-align:-1px;fill:none;stro
 .pin[aria-pressed=true]{color:var(--accent-ink);background:var(--accent);box-shadow:var(--shadow-primary)}
 .pin[aria-pressed=true] svg{fill:currentColor;transform:rotate(-30deg)}
 main{min-width:0}
+.toc-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:14px 10px 0;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);font:600 12px var(--font-body);color:var(--text-secondary)}
+.toc-legend span{display:inline-flex;align-items:center;gap:5px}
+.toc-legend i{width:7px;height:7px;border-radius:50%;flex:none}
+.toc-legend.inline{margin:5px 4px 0 0;padding:0;background:none;border:0;gap:4px;flex:none}
+nav.toc h4 .cat-link{all:unset;cursor:pointer;font:inherit;color:inherit}
+nav.toc h4 .cat-link:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.cat-head{font:800 24px var(--font-heading);letter-spacing:-.02em;margin:36px 0 14px;display:flex;flex-direction:column;gap:2px}
+.cat-head small{font:400 15px var(--font-body);letter-spacing:0;color:var(--text-muted)}
+#list>.cat-head:first-child{margin-top:4px}
 
 /* Intro */
 .intro{display:grid;gap:16px;margin-bottom:32px}
@@ -343,6 +352,7 @@ window.axeptioSettings = {
         <div class="legend" style="margin-top:14px">
           <div><span class="badge doc">Documented</span>In the Axeptio help center.</div>
           <div><span class="badge sdk">SDK only</span>Read by <code>sdk.js</code> but not in the help center. Works today, may change without notice.</div>
+          <div><span class="toc-legend inline"><span><i style="background:#119b9b"></i></span><span><i style="background:#ffa843"></i></span><span><i style="background:#e22f5a"></i></span></span>The dots next to each setting in the side menu use the same three colors.</div>
           <div><span class="badge internal">Internal</span>Written or overwritten by the SDK itself, or reserved for Axeptio tooling. Don't set it.</div>
         </div>
       </details>
@@ -381,8 +391,8 @@ window.axeptioSettings = {
    tags, summary, values [[value, meaning]], body (HTML), example (code),
    illus (HTML), illusCap, warn / danger / info (HTML callouts), see [keys].
    ========================================================================== */
-const SDK_RELEASE = '1.16.5';
-const CHECKED = '2026-12-07';
+const SDK_RELEASE = '1.16.6';
+const CHECKED = '2026-12-14';
 
 const TAGS = {
   'useful':        { c:'#119b9b', d:'Worth knowing for most installs.' },
@@ -946,7 +956,7 @@ window.axeptioSettings = {
   key:'openCookiesWidgetIfVendorsMismatch', status:'doc', tcf:false, type:'boolean', def:'<code>false</code>',
   gtm:'Additional Axeptio Settings row', tags:['ignore'],
   summary:'Documented as "reopen the banner when the configuration\'s vendors differ from the visitor\'s saved vendors". No code reads it in the current SDK.',
-  body:`<p>The setting is declared with its default, but nothing else in sdk.js ${'1.16.5'} reads it (the whole bundle was searched), so setting it changes nothing today.</p>`,
+  body:`<p>The setting is declared with its default, but nothing else in sdk.js ${SDK_RELEASE} reads it (the whole bundle was searched), so setting it changes nothing today.</p>`,
   warn:`<strong>Don't rely on it</strong><p>If you see it in an old snippet, it's harmless but dead. Remove it to keep the snippet honest.</p>`,
   example:`// No effect in the current SDK
 window.axeptioSettings = {
@@ -1073,6 +1083,37 @@ const $ = (s, el=document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const escCode = (s) => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const STATUS = { doc:'Documented', sdk:'SDK only', internal:'Internal' };
+const STATUS_DOT = { doc:'#119b9b', sdk:'#ffa843', internal:'#e22f5a' };
+const STATUS_HELP = { doc:'In the Axeptio help center', sdk:'Read by sdk.js, not in the help center', internal:'Set by the SDK or Axeptio tooling' };
+
+/* Categories: one per setting (what it is about). Tags stay for how to treat it.
+   A key missing from CAT_KEYS lands in "Other", which only shows when it has something. */
+const CATS = [
+  { id:'project',  label:'Project and configuration', d:'Which project loads and which configuration is served.' },
+  { id:'cookies',  label:'Consent cookies',           d:'Where the choice is stored, for how long and under which names.' },
+  { id:'gtm',      label:'GTM and dataLayer',         d:'Events Axeptio pushes for Google Tag Manager.' },
+  { id:'gcm',      label:'Google Consent Mode',       d:'Consent Mode v2 defaults and the hand-off with the GTM template.' },
+  { id:'loading',  label:'Loading and display',       d:'Which SDK build runs, and how the widget mounts and behaves.' },
+  { id:'network',  label:'Endpoints and proxy',       d:'Where the SDK fetches the project and sends consents.' },
+  { id:'runtime',  label:'Internal',                  d:'Written by the SDK at runtime or reserved for Axeptio tooling. Read them, don\'t set them.' },
+  { id:'other',    label:'Other',                     d:'Settings that don\'t fit another category yet.' },
+];
+const CAT_KEYS = {
+  project: ['clientId','cookiesVersion','useDocumentLang','token','projectId','configurationId'],
+  cookies: ['userCookiesDomain','userCookiesDuration','userCookiesSecure','userCookiesSameSite','jsonCookieName','authorizedVendorsCookieName','allVendorsCookieName','gppCookieName','compressUserCookie','metadataPrefix','userCrossCookiesDomain'],
+  gtm:     ['triggerGTMEvents','dataLayerName','signalEssential','signalCategories'],
+  gcm:     ['googleConsentMode','consentDefaultAlreadySent','consentUpdateAlreadySent'],
+  loading: ['sdkVersion','nonce','mountClassName','openCookiesWidgetIfVendorsMismatch','rejectCookiesOnInit','appSDKMode'],
+  network: ['proxyBaseUrl','postConsentUrl','apiUrl','configUrl','directConfigUrl'],
+  runtime: ['countryCode','subdivisionCode','reglementation','isFallback','userLanguage','cookiesConfig','restrictedMode','platform','tokenInstance'],
+};
+const CAT_OF = {}; Object.entries(CAT_KEYS).forEach(([c, ks]) => ks.forEach(k => { CAT_OF[k] = c; }));
+const CAT_BY_ID = Object.fromEntries(CATS.map(c => [c.id, c]));
+SETTINGS.forEach(s => { s.cat = CAT_OF[s.key] || 'other'; });
+// Cards follow category order; within a category, keep the authored order.
+const ORDER = new Map(SETTINGS.map((s, i) => [s, i]));
+SETTINGS.sort((a, b) => CATS.findIndex(c => c.id === a.cat) - CATS.findIndex(c => c.id === b.cat) || ORDER.get(a) - ORDER.get(b));
+const USED_CATS = CATS.filter(c => SETTINGS.some(s => s.cat === c.id));
 
 function highlight(code, lang){
   // Tiny tokenizer for JS (and the JS inside HTML examples). Input is raw text.
@@ -1094,13 +1135,14 @@ function card(s){
   const callouts = ['danger','warn','info'].filter(k => s[k]).map(k => `<div class="callout ${k}">${s[k]}</div>`).join('');
   const illus = s.illus ? `<div><h4>Effect</h4><div class="ill">${s.illus}</div>${s.illusCap ? `<div class="ill-cap">${s.illusCap}</div>` : ''}</div>` : '';
   const see = s.see && s.see.length ? `<div class="tags" style="font-size:14px;color:var(--text-muted)">See also: ${s.see.map(k => `<a href="#${k}"><code>${k}</code></a>`).join(' ')}</div>` : '';
-  return `<article class="card" id="${s.key}" data-key="${s.key}">
+  return `<article class="card" id="${s.key}" data-key="${s.key}" data-cat="${s.cat}">
     <div class="card-head">
       <div class="title"><h3><a href="#${s.key}">${s.key}</a></h3><span class="badge ${s.status}">${STATUS[s.status]}</span>${tcf}<a class="anchor" href="#${s.key}" aria-label="Link to ${s.key}">#</a><button class="pin" type="button" data-pin="${s.key}" aria-pressed="${pins.includes(s.key)}" aria-label="Pin ${s.key}" title="Pin to the side menu"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.5 3.5l6 6-2.4.9-3.9 3.9.8 4.6-1.6 1.6-4.1-4.1L4 21.7l-1.2-1.2 5.3-5.3L4 11.1l1.6-1.6 4.6.8 3.9-3.9z"/></svg></button></div>
       <p class="summary">${s.summary}</p>
       ${s.tags.length ? `<div class="tags">${s.tags.map(tagEl).join('')}</div>` : ''}
     </div>
     <dl class="facts">
+      <div><dt>Category</dt><dd>${esc(CAT_BY_ID[s.cat].label)}</dd></div>
       <div><dt>Type</dt><dd><code>${esc(s.type)}</code></dd></div>
       <div><dt>SDK default</dt><dd>${s.def}</dd></div>
       <div><dt>In the GTM template</dt><dd>${s.gtm}</dd></div>
@@ -1118,7 +1160,7 @@ function card(s){
 const strip = (h) => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
 SETTINGS.forEach(s => {
   s._key = s.key.toLowerCase();
-  s._text = [s.key, s.type, strip(s.def), strip(s.gtm), s.tags.join(' '), STATUS[s.status], s.tcf ? 'tcf' : '', strip(s.summary), strip(s.body),
+  s._text = [s.key, CAT_BY_ID[s.cat].label, s.type, strip(s.def), strip(s.gtm), s.tags.join(' '), STATUS[s.status], s.tcf ? 'tcf' : '', strip(s.summary), strip(s.body),
     (s.values || []).map(v => v[0] + ' ' + strip(v[1])).join(' '), strip(s.warn), strip(s.danger), strip(s.info), s.example].join(' ').toLowerCase();
 });
 
@@ -1150,12 +1192,17 @@ function togglePin(k){
 }
 
 function render(){
-  $('#list').innerHTML = SETTINGS.map(card).join('');
+  $('#list').innerHTML = USED_CATS.map(c =>
+    `<h2 class="cat-head" id="cat-${c.id}" data-cathead="${c.id}">${esc(c.label)}<small>${esc(c.d)}</small></h2>` +
+    SETTINGS.filter(s => s.cat === c.id).map(card).join('')).join('');
   document.querySelectorAll('[data-code]').forEach(el => { el.outerHTML = codeBlock(el.textContent.replace(/^\n/, ''), el.dataset.code); });
   // TOC
-  const groups = [['Documented','doc'],['SDK only','sdk'],['Internal','internal']];
-  $('#toc').innerHTML = `<a class="plain" href="#how">How it's read</a><a class="plain" href="#overrides">Other overrides</a><h4>Pinned</h4><div id="toc-pinned"></div>` + groups.map(([label, st]) =>
-    `<h4>${label}</h4>` + SETTINGS.filter(s => s.status === st).map(s => `<a class="${st}" href="#${s.key}" data-toc="${s.key}"><span class="dot"></span>${s.key}</a>`).join('')).join('');
+  const legend = Object.entries(STATUS).map(([k, v]) => `<span title="${esc(STATUS_HELP[k])}"><i style="background:${STATUS_DOT[k]}"></i>${v}</span>`).join('');
+  $('#toc').innerHTML = `<a class="plain" href="#how">How it's read</a><a class="plain" href="#overrides">Other overrides</a>`
+    + `<div class="toc-legend" aria-label="Dot colors">${legend}</div>`
+    + `<h4>Pinned</h4><div id="toc-pinned"></div>`
+    + USED_CATS.map(c => `<h4 data-toccat="${c.id}"><a class="cat-link" href="#cat-${c.id}">${esc(c.label)}</a></h4>`
+      + SETTINGS.filter(s => s.cat === c.id).map(s => `<a class="${s.status}" href="#${s.key}" data-toc="${s.key}" title="${STATUS[s.status]}"><span class="dot"></span>${s.key}</a>`).join('')).join('');
   renderPins();
   // Legend
   $('#legend').innerHTML = Object.keys(TAGS).map(t => `<div>${tagEl(t)}<span>${esc(TAGS[t].d)}</span></div>`).join('');
@@ -1164,12 +1211,13 @@ function render(){
 }
 
 /* Filters ------------------------------------------------------------------ */
-const state = { q:'', tags:new Set(), status:new Set(), sdk:'', match:'any' };
+const state = { q:'', tags:new Set(), status:new Set(), cats:new Set(), sdk:'', match:'any' };
 function buildFilters(){
   const count = (fn) => SETTINGS.filter(fn).length;
   const tagChips = Object.keys(TAGS).map(t => `<button class="chip" type="button" aria-pressed="false" data-ftag="${esc(t)}" style="--c:${TAGS[t].c}"><i></i>${esc(t)} <span class="n">${count(s => s.tags.includes(t))}</span></button>`).join('');
   const stChips = Object.entries(STATUS).map(([k, v]) => `<button class="chip" type="button" aria-pressed="false" data-fstatus="${k}" style="--c:${k==='doc'?'#119b9b':k==='sdk'?'#ffa843':'#e22f5a'}"><i></i>${v} <span class="n">${count(s => s.status === k)}</span></button>`).join('');
   $('#filters').innerHTML = `<div class="fgroup"><span>Tags</span>${tagChips}<span class="mode" role="group" aria-label="Tag matching"><button type="button" data-match="any" aria-pressed="true" title="Show settings with at least one selected tag">any</button><button type="button" data-match="all" aria-pressed="false" title="Show settings with every selected tag">all</button></span></div>
+    <div class="fgroup"><span>Category</span>${USED_CATS.map(c => `<button class="chip" type="button" aria-pressed="false" data-fcat="${c.id}" style="--c:#ffce43" title="${esc(c.d)}">${esc(c.label)} <span class="n">${count(s => s.cat === c.id)}</span></button>`).join('')}</div>
     <div class="fgroup"><span>Source</span>${stChips}</div>
     <div class="fgroup"><span>SDK</span><button class="chip" type="button" aria-pressed="false" data-fsdk="brands" style="--c:#6b8ded"><i></i>Brands <span class="n">${count(s => s.tcf !== 'only')}</span></button><button class="chip" type="button" aria-pressed="false" data-fsdk="tcf" style="--c:#6b8ded"><i></i>TCF <span class="n">${count(s => s.tcf)}</span></button>
     <button class="clear hidden" id="clear" type="button">Clear filters</button></div>`;
@@ -1177,6 +1225,7 @@ function buildFilters(){
 
 function matches(s){
   if (state.status.size && !state.status.has(s.status)) return false;
+  if (state.cats.size && !state.cats.has(s.cat)) return false;
   if (state.sdk === 'brands' && s.tcf === 'only') return false;
   if (state.sdk === 'tcf' && !s.tcf) return false;
   if (state.tags.size){
@@ -1199,13 +1248,22 @@ function score(s){
 }
 
 function apply(push=true){
-  const shown = SETTINGS.filter(matches).sort((a, b) => score(b) - score(a) || SETTINGS.indexOf(a) - SETTINGS.indexOf(b));
+  const shown = SETTINGS.filter(matches);
   const list = $('#list');
-  const nodes = Object.fromEntries([...list.children].map(n => [n.dataset.key, n]));
+  const nodes = Object.fromEntries([...list.querySelectorAll('.card')].map(n => [n.dataset.key, n]));
+  const heads = Object.fromEntries([...list.querySelectorAll('[data-cathead]')].map(n => [n.dataset.cathead, n]));
   SETTINGS.forEach(s => nodes[s.key].classList.toggle('hidden', !shown.includes(s)));
-  shown.forEach(s => list.appendChild(nodes[s.key]));
+  // Keep the category grouping; a search only reorders cards inside each category.
+  USED_CATS.forEach(c => {
+    const inCat = shown.filter(s => s.cat === c.id).sort((a, b) => score(b) - score(a) || SETTINGS.indexOf(a) - SETTINGS.indexOf(b));
+    heads[c.id].classList.toggle('hidden', !inCat.length);
+    list.appendChild(heads[c.id]);
+    inCat.forEach(s => list.appendChild(nodes[s.key]));
+  });
+  SETTINGS.filter(s => !shown.includes(s)).forEach(s => list.appendChild(nodes[s.key]));
   document.querySelectorAll('[data-toc]').forEach(a => a.classList.toggle('hidden', !shown.some(s => s.key === a.dataset.toc)));
-  const filtered = state.q || state.tags.size || state.status.size || state.sdk;
+  document.querySelectorAll('[data-toccat]').forEach(h => h.classList.toggle('hidden', !shown.some(s => s.cat === h.dataset.toccat)));
+  const filtered = state.q || state.tags.size || state.status.size || state.cats.size || state.sdk;
   $('#intro').classList.toggle('hidden', !!filtered);
   $('#empty').classList.toggle('hidden', shown.length > 0);
   $('#count').textContent = filtered ? `${shown.length} of ${SETTINGS.length}` : `${SETTINGS.length} settings`;
@@ -1213,6 +1271,7 @@ function apply(push=true){
   document.querySelectorAll('[data-ftag]').forEach(b => b.setAttribute('aria-pressed', state.tags.has(b.dataset.ftag)));
   document.querySelectorAll('[data-fstatus]').forEach(b => b.setAttribute('aria-pressed', state.status.has(b.dataset.fstatus)));
   document.querySelectorAll('[data-fsdk]').forEach(b => b.setAttribute('aria-pressed', state.sdk === b.dataset.fsdk));
+  document.querySelectorAll('[data-fcat]').forEach(b => b.setAttribute('aria-pressed', state.cats.has(b.dataset.fcat)));
   document.querySelectorAll('[data-match]').forEach(b => b.setAttribute('aria-pressed', state.match === b.dataset.match));
   markText(shown);
   if (push) syncUrl();
@@ -1244,6 +1303,7 @@ function syncUrl(){
   if (state.tags.size) p.set('tags', [...state.tags].join(','));
   if (state.match === 'all') p.set('match', 'all');
   if (state.status.size) p.set('source', [...state.status].join(','));
+  if (state.cats.size) p.set('cat', [...state.cats].join(','));
   if (state.sdk) p.set('sdk', state.sdk);
   const qs = p.toString();
   history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
@@ -1254,6 +1314,7 @@ function readUrl(){
   state.tags = new Set((p.get('tags') || '').split(',').filter(t => TAGS[t]));
   state.match = p.get('match') === 'all' ? 'all' : 'any';
   state.status = new Set((p.get('source') || '').split(',').filter(t => STATUS[t]));
+  state.cats = new Set((p.get('cat') || '').split(',').filter(t => CAT_BY_ID[t]));
   state.sdk = ['brands','tcf'].includes(p.get('sdk')) ? p.get('sdk') : '';
   $('#q').value = state.q;
 }
@@ -1275,7 +1336,7 @@ function wire(){
       // A pinned setting stays reachable even when the current search or filters hide it.
       const card = document.getElementById(pinLink.dataset.tocpin);
       if (card && card.classList.contains('hidden')){
-        state.q = ''; $('#q').value = ''; state.tags.clear(); state.status.clear(); state.sdk = ''; state.match = 'any'; apply();
+        state.q = ''; $('#q').value = ''; state.tags.clear(); state.status.clear(); state.cats.clear(); state.sdk = ''; state.match = 'any'; apply();
       }
       return;
     }
@@ -1288,12 +1349,14 @@ function wire(){
       apply();
     } else if (b.dataset.fstatus){
       state.status.has(b.dataset.fstatus) ? state.status.delete(b.dataset.fstatus) : state.status.add(b.dataset.fstatus); apply();
+    } else if (b.dataset.fcat){
+      state.cats.has(b.dataset.fcat) ? state.cats.delete(b.dataset.fcat) : state.cats.add(b.dataset.fcat); apply();
     } else if (b.dataset.fsdk){
       state.sdk = state.sdk === b.dataset.fsdk ? '' : b.dataset.fsdk; apply();
     } else if (b.dataset.match){
       state.match = b.dataset.match; apply();
     } else if (b.id === 'clear'){
-      state.q = ''; $('#q').value = ''; state.tags.clear(); state.status.clear(); state.sdk = ''; state.match = 'any'; apply();
+      state.q = ''; $('#q').value = ''; state.tags.clear(); state.status.clear(); state.cats.clear(); state.sdk = ''; state.match = 'any'; apply();
     } else if (b.classList.contains('copy')){
       const txt = b.parentElement.querySelector('code').innerText;
       navigator.clipboard.writeText(txt).then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1400); }, () => { b.textContent = 'Select & copy'; });
@@ -1316,12 +1379,15 @@ function wire(){
     entries.forEach(en => { if (en.isIntersecting){
       document.querySelectorAll('[data-toc], [data-tocpin]').forEach(a => a.classList.toggle('cur', (a.dataset.toc || a.dataset.tocpin) === en.target.id));
     }});
-  }, { rootMargin:'-240px 0px -55% 0px' });
+  }, { rootMargin:'-290px 0px -55% 0px' });
   document.querySelectorAll('.card').forEach(c => io.observe(c));
 }
 
 try { const th = localStorage.getItem('axs-theme'); if (th) document.documentElement.dataset.theme = th; } catch (_) {}
 render(); buildFilters(); readUrl(); wire(); apply(false);
+// The sticky header grows when the filter rows wrap: keep anchors and the side menu clear of it.
+function syncHeader(){ const h = document.querySelector('.top'); if (h) document.documentElement.style.setProperty('--hdr', (getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0) + 'px'); }
+syncHeader(); addEventListener('resize', syncHeader);
 if (location.hash){ const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) setTimeout(() => el.scrollIntoView(), 50); }
 </script>
 </body>
